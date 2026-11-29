@@ -159,19 +159,52 @@
     });
   }
 
-  /* ---- Speak a word aloud (Web Speech API, guarded) ---- */
+  /* ---- Speak a word aloud (Web Speech API, guarded) ----
+     Picking an explicit voice matters: setting only utterance.lang
+     leaves many browsers on their default (English) voice, which then
+     reads Arabic text with English pronunciation. So we choose a real
+     Arabic voice (ar-SA, ar-EG, or any ar-*) when the text is Arabic,
+     and an English voice otherwise. If the device has no Arabic voice
+     at all, the browser falls back to its default voice. */
+  function pickVoice(wantAr) {
+    try {
+      var vs = window.speechSynthesis.getVoices() || [];
+      var exact = wantAr ? "ar-SA" : "en-US";
+      var prefix = wantAr ? "ar" : "en";
+      var i;
+      for (i = 0; i < vs.length; i++) if (vs[i].lang === exact) return vs[i];
+      for (i = 0; i < vs.length; i++) {
+        if (vs[i].lang && vs[i].lang.toLowerCase().indexOf(prefix) === 0) return vs[i];
+      }
+    } catch (e) { /* no voices: fall back to lang only */ }
+    return null;
+  }
   function speak(text) {
     try {
       if (!("speechSynthesis" in window)) return false;
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = /[؀-ۿ]/.test(text) ? "ar-SA" : "en-US";
+      var isAr = /[؀-ۿ]/.test(text);
+      var v = pickVoice(isAr);
+      if (v) { u.voice = v; u.lang = v.lang; }
+      else { u.lang = isAr ? "ar-SA" : "en-US"; }
       u.rate = 0.85;
       u.pitch = 1.1;
       window.speechSynthesis.speak(u);
       return true;
     } catch (e) { return false; }
   }
+  /* Warm up the voice list (Chrome loads voices asynchronously). */
+  try {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+      if (window.speechSynthesis.addEventListener) {
+        window.speechSynthesis.addEventListener("voiceschanged", function () {
+          window.speechSynthesis.getVoices();
+        });
+      }
+    }
+  } catch (e) { /* voices unavailable */ }
   window.kidsSpeak = speak;
 
   /* ---- Apply a language to the whole page ---- */
