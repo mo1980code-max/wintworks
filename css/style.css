@@ -33,7 +33,7 @@ h1,h2,h3{line-height:1.15}
 .logo{font-size:1.6rem;font-weight:900;letter-spacing:.5px;white-space:nowrap}
 .logo .w1{color:var(--pink)} .logo .w2{color:var(--orange)} .logo .w3{color:var(--blue)}
 .logo small{display:block;font-size:.65rem;color:var(--soft);letter-spacing:3px}
-.main-nav{display:flex;flex-wrap:wrap;gap:.35rem;margin-left:auto}
+.main-nav{display:flex;flex-wrap:wrap;gap:.35rem;margin-inline-start:auto}
 .main-nav a{
   padding:.4rem .8rem;border-radius:999px;font-weight:700;font-size:.95rem;color:var(--ink);
   transition:transform .15s ease,background .15s ease;
@@ -141,7 +141,7 @@ h1,h2,h3{line-height:1.15}
 .parents-box{max-width:760px;margin:0 auto;display:grid;gap:1.1rem}
 .info-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.3rem 1.5rem}
 .info-card h2{font-size:1.4rem;margin-bottom:.4rem}
-.info-card ul{padding-left:1.3rem}
+.info-card ul{padding-inline-start:1.3rem}
 .info-card li{margin:.35rem 0}
 .tip{background:#fff7d6;border:3px dashed var(--orange)}
 
@@ -165,3 +165,10 @@ h1,h2,h3{line-height:1.15}
   .card .art{height:100px}
   .card .art svg{width:92px;height:92px}
 }
+
+/* ---------- language toggle ---------- */
+.lang-toggle{display:flex;gap:.25rem;background:#fff3d6;border-radius:999px;padding:.25rem}
+.lang-toggle button{border:0;background:transparent;font:inherit;font-weight:900;font-size:.9rem;padding:.35rem .8rem;border-radius:999px;cursor:pointer;color:var(--ink)}
+.lang-toggle button.active{background:var(--purple);color:#fff}
+.section-head{text-align:center;font-size:clamp(1.4rem,4vw,1.9rem);margin:1.6rem 0 .8rem}
+[dir="rtl"] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif}
