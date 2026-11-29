@@ -1,49 +1,13 @@
-# WintWorks — automatic job snapshot update every six hours
-name: Auto-update jobs
+# WintWorks Kids — the job-board updater is retired.
+# WintWorks is now a children's learning site. This workflow is intentionally inert:
+# it never runs on a schedule and does nothing when dispatched by hand.
+name: Retired job updater
 
 on:
-  schedule:
-    - cron: "23 */6 * * *"
   workflow_dispatch: {}
 
-permissions:
-  contents: write
-
 jobs:
-  update-jobs:
+  noop:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: Rebuild the minified bundle
-        run: |
-          npm ci --no-audit --no-fund
-          npm run build:min
-      - name: Build job snapshot (fetch all sources)
-        env:
-          # Adzuna keys are provided via repository secrets (Settings → Secrets →
-          # Actions → ADZUNA_APP_ID / ADZUNA_APP_KEY). Never commit them to the
-          # repository. Get free keys at https://developer.adzuna.com
-          ADZUNA_ID:  ${{ secrets.ADZUNA_APP_ID }}
-          ADZUNA_KEY: ${{ secrets.ADZUNA_APP_KEY }}
-        run: python scripts/build_snapshot.py
-      - name: Commit updated snapshot
-        run: |
-          git config user.name "wintworks-bot"
-          git config user.email "bot@wintworks.com"
-          # Include SEO detail pages, pre-rendered home links, and sitemap changes.
-          git add -A data/jobs.json data/lastmod.json jobs/ index.html sitemap.xml js/app.min.js
-          if git diff --cached --quiet; then
-            echo "No new jobs — nothing to commit."
-          else
-            git commit -m "chore: auto-update job snapshot $(date -u +%F)"
-            git push
-          fi
+      - run: echo "Retired — WintWorks is now a kids learning site."
