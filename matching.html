@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="title.matching">Letter Matching Game — WintWorks Kids</title>
+<meta name="description" content="A fun letter matching game for kids: tap the big letter to hear it, then tap the word that starts with it. 10 rounds, win 3 stars!">
+<link rel="stylesheet" href="css/style.css?v=2">
+<style>
+.match-letter{font-size:5rem;font-weight:900;line-height:1.1;background:#fff;border:4px solid var(--yellow);border-radius:24px;padding:.3rem 1.8rem;cursor:pointer;box-shadow:var(--shadow);margin:.4rem 0 .8rem;font-family:inherit;color:var(--ink)}
+.match-letter:active{transform:scale(.95)}
+.match-hint{color:var(--soft);font-weight:700;margin-bottom:1rem}
+.quiz-opt.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html"><span class="w1">Wint</span><span class="w2">Works</span> <span class="w3">Kids</span><small data-i18n="logo.tag">LEARN • PLAY • COLOR</small></a>
+    <div class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" data-lang-btn="en" class="active">English</button><button type="button" data-lang-btn="ar">العربية</button></div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title" data-i18n="match.title">🎮 Letter Matching Game!</h1>
+  <p class="page-sub" data-i18n="match.sub">Match each letter to its word — 10 rounds, win 3 stars!</p>
+
+  <div class="quiz-box" id="match-start">
+    <h2 data-i18n="match.title">🎮 Letter Matching Game!</h2>
+    <p class="match-hint" data-i18n="match.how">Tap the big letter to hear it, then tap the word that starts with that letter. 10 rounds — good luck!</p>
+    <button class="btn pink" id="match-play" type="button" data-i18n="match.play">▶ Play!</button>
+  </div>
+
+  <div class="quiz-box" id="match-box" style="display:none">
+    <div class="progress"><div id="match-bar"></div></div>
+    <p class="q-num" id="match-num">ROUND 1 OF 10</p>
+    <button class="match-letter" id="match-letter" type="button">A</button>
+    <p class="match-hint" data-i18n="match.tap">Tap the letter to hear it — then tap the matching word!</p>
+    <div class="quiz-opts" id="match-opts"></div>
+    <p class="quiz-score" id="match-score">Score: 0</p>
+  </div>
+
+  <div class="quiz-box" id="match-end" style="display:none">
+    <h2 data-i18n="match.endTitle">Game Finished!</h2>
+    <div class="stars" id="match-stars">★★★</div>
+    <p class="quiz-score" id="match-final"></p>
+    <p style="margin:.6rem 0 1rem;color:var(--soft);font-weight:700" data-i18n="match.endNote">Ask a grown-up to play with you and try again!</p>
+    <button class="btn pink" id="match-again" type="button" data-i18n="match.again">🔄 Play Again</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <strong>WintWorks Kids</strong>
+  <nav class="foot-nav">
+    <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
+  </nav>
+  <p data-i18n="footer.tag">Made with love for little learners. Free forever. No ads, no tracking.</p>
+</footer>
+<script src="js/app.js?v=5"></script>
+</body>
+</html>
