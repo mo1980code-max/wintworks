@@ -3,32 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WintWorks Kids — Learn, Play &amp; Color!</title>
+<title data-i18n="title.index">WintWorks Kids — Learn, Play &amp; Color!</title>
 <meta name="description" content="WintWorks Kids is a free, fun learning website for children aged 3–7. Learn colors, numbers, animals, shapes and the alphabet with big colorful cards, cute drawings and printable coloring pages.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
-    <a class="logo" href="index.html"><span class="w1">Wint</span><span class="w2">Works</span> <span class="w3">Kids</span><small>LEARN • PLAY • COLOR</small></a>
+    <a class="logo" href="index.html"><span class="w1">Wint</span><span class="w2">Works</span> <span class="w3">Kids</span><small data-i18n="logo.tag">LEARN • PLAY • COLOR</small></a>
+    <div class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" data-lang-btn="en" class="active">English</button><button type="button" data-lang-btn="ar">العربية</button></div>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html" class="active">Home</a>
-      <a href="colors.html">Colors</a>
-      <a href="numbers.html">Numbers</a>
-      <a href="animals.html">Animals</a>
-      <a href="shapes.html">Shapes</a>
-      <a href="alphabet.html">Alphabet</a>
-      <a href="coloring.html">Coloring</a>
-      <a href="quiz.html">Quiz</a>
-      <a href="parents.html">For Parents</a>
+      <a href="index.html" class="active" data-i18n="nav.home">Home</a>
+      <a href="colors.html" data-i18n="nav.colors">Colors</a>
+      <a href="numbers.html" data-i18n="nav.numbers">Numbers</a>
+      <a href="animals.html" data-i18n="nav.animals">Animals</a>
+      <a href="shapes.html" data-i18n="nav.shapes">Shapes</a>
+      <a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a>
+      <a href="coloring.html" data-i18n="nav.coloring">Coloring</a>
+      <a href="quiz.html" data-i18n="nav.quiz">Quiz</a>
+      <a href="parents.html" data-i18n="nav.parents">For Parents</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <h1>Learn, Play &amp; Color!</h1>
-    <p>Big bright cards, cute animals and happy colors — made for little learners.</p>
+    <h1 data-i18n="home.hero">Learn, Play &amp; Color!</h1>
+    <p data-i18n="home.heroSub">Big bright cards, cute animals and happy colors — made for little learners.</p>
     <div class="hero-art" aria-hidden="true">
       <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#ffd60a"/><circle cx="38" cy="44" r="5" fill="#2b2d42"/><circle cx="62" cy="44" r="5" fill="#2b2d42"/><path d="M35 62 Q50 74 65 62" stroke="#2b2d42" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M50 12 L56 26 L72 26 L59 36 L64 52 L50 42 L36 52 L41 36 L28 26 L44 26 Z" fill="#ff9f1c"/></svg>
       <svg viewBox="0 0 100 100"><ellipse cx="50" cy="55" rx="34" ry="28" fill="#ff5d8f"/><circle cx="38" cy="48" r="4" fill="#2b2d42"/><circle cx="62" cy="48" r="4" fill="#2b2d42"/><path d="M42 62 Q50 68 58 62" stroke="#2b2d42" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 32 L36 18 L44 30 Z" fill="#ff5d8f"/><path d="M70 32 L64 18 L56 30 Z" fill="#ff5d8f"/></svg>
@@ -40,44 +41,44 @@
   <section class="cotd" aria-label="Color of the day">
     <div class="cotd-swatch" id="cotd-swatch" style="background:#ef476f"></div>
     <div>
-      <h2>Color of the Day: <span id="cotd-name">Red</span></h2>
+      <h2><span data-i18n="home.cotd">Color of the Day:</span> <span id="cotd-name">Red</span></h2>
       <p id="cotd-thing">Look for apples today!</p>
     </div>
-    <button class="speak-btn" id="cotd-speak" data-speak="Red" type="button">🔊 Hear it!</button>
+    <button class="speak-btn" data-i18n="btn.hear" id="cotd-speak" data-speak="Red" type="button">🔊 Hear it!</button>
   </section>
 
   <div class="grid">
     <a class="card section-card" href="colors.html">
       <div class="art"><svg viewBox="0 0 120 120"><circle cx="30" cy="35" r="18" fill="#ef476f"/><circle cx="60" cy="30" r="18" fill="#ff9f1c"/><circle cx="90" cy="35" r="18" fill="#ffd60a"/><circle cx="30" cy="75" r="18" fill="#52b788"/><circle cx="60" cy="70" r="18" fill="#4cc9f0"/><circle cx="90" cy="75" r="18" fill="#7b2fbe"/></svg></div>
-      <h2>Colors</h2><p>12 bright colors to learn and say!</p>
+      <h2 data-i18n="home.cardColors">Colors</h2><p data-i18n="home.cardColorsD">12 bright colors to learn and say!</p>
     </a>
     <a class="card section-card" href="numbers.html">
       <div class="art"><svg viewBox="0 0 120 120"><rect x="12" y="18" width="28" height="34" rx="8" fill="#ff5d8f"/><text x="26" y="44" font-size="24" font-weight="bold" fill="#fff" text-anchor="middle">1</text><rect x="46" y="18" width="28" height="34" rx="8" fill="#4cc9f0"/><text x="60" y="44" font-size="24" font-weight="bold" fill="#fff" text-anchor="middle">2</text><rect x="80" y="18" width="28" height="34" rx="8" fill="#ff9f1c"/><text x="94" y="44" font-size="24" font-weight="bold" fill="#fff" text-anchor="middle">3</text><rect x="12" y="62" width="28" height="34" rx="8" fill="#52b788"/><text x="26" y="88" font-size="24" font-weight="bold" fill="#fff" text-anchor="middle">4</text><rect x="46" y="62" width="28" height="34" rx="8" fill="#7b2fbe"/><text x="60" y="88" font-size="24" font-weight="bold" fill="#fff" text-anchor="middle">5</text><rect x="80" y="62" width="28" height="34" rx="8" fill="#ffd60a"/><text x="94" y="88" font-size="24" font-weight="bold" fill="#fff" text-anchor="middle">6</text></svg></div>
-      <h2>Numbers</h2><p>Count from 1 to 10 with fun pictures!</p>
+      <h2 data-i18n="home.cardNumbers">Numbers</h2><p data-i18n="home.cardNumbersD">Count from 1 to 10 with fun pictures!</p>
     </a>
     <a class="card section-card" href="animals.html">
       <div class="art"><svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="38" fill="#ff9f1c"/><circle cx="38" cy="30" r="12" fill="#ff9f1c"/><circle cx="82" cy="30" r="12" fill="#ff9f1c"/><circle cx="38" cy="30" r="6" fill="#ffd60a"/><circle cx="82" cy="30" r="6" fill="#ffd60a"/><circle cx="46" cy="56" r="5" fill="#2b2d42"/><circle cx="74" cy="56" r="5" fill="#2b2d42"/><ellipse cx="60" cy="72" rx="8" ry="6" fill="#ff5d8f"/><path d="M48 82 Q60 92 72 82" stroke="#2b2d42" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 40 Q22 48 28 56 M90 40 Q98 48 92 56" stroke="#ff9f1c" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
-      <h2>Animals</h2><p>Meet 12 friends and hear their sounds!</p>
+      <h2 data-i18n="home.cardAnimals">Animals</h2><p data-i18n="home.cardAnimalsD">Meet 12 friends and hear their sounds!</p>
     </a>
     <a class="card section-card" href="shapes.html">
       <div class="art"><svg viewBox="0 0 120 120"><circle cx="32" cy="32" r="20" fill="#ef476f"/><rect x="72" y="14" width="36" height="36" rx="6" fill="#4cc9f0"/><path d="M32 68 L54 104 L10 104 Z" fill="#ffd60a"/><path d="M90 66 L96 82 L112 82 L100 92 L104 108 L90 98 L76 108 L80 92 L68 82 L84 82 Z" fill="#52b788"/></svg></div>
-      <h2>Shapes</h2><p>Circles, stars, hearts and more!</p>
+      <h2 data-i18n="home.cardShapes">Shapes</h2><p data-i18n="home.cardShapesD">Circles, stars, hearts and more!</p>
     </a>
     <a class="card section-card" href="alphabet.html">
       <div class="art"><svg viewBox="0 0 120 120"><circle cx="60" cy="58" r="42" fill="#7b2fbe"/><text x="60" y="76" font-size="52" font-weight="bold" fill="#fff" text-anchor="middle">Aa</text><path d="M20 30 L28 16 L36 30" stroke="#ff9f1c" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="100" cy="24" r="6" fill="#ffd60a"/></svg></div>
-      <h2>Alphabet</h2><p>A to Z — one fun word for every letter!</p>
+      <h2 data-i18n="home.cardAlphabet">Alphabet</h2><p data-i18n="home.cardAlphabetD">A to Z — one fun word for every letter!</p>
     </a>
     <a class="card section-card" href="coloring.html">
       <div class="art"><svg viewBox="0 0 120 120"><path d="M60 20 L74 48 L104 52 L82 72 L88 102 L60 86 L32 102 L38 72 L16 52 L46 48 Z" fill="#fff" stroke="#2b2d42" stroke-width="4" stroke-linejoin="round"/><circle cx="52" cy="56" r="4" fill="#2b2d42"/><circle cx="68" cy="56" r="4" fill="#2b2d42"/><path d="M52 68 Q60 74 68 68" stroke="#2b2d42" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
-      <h2>Coloring Pages</h2><p>Print and color 8 cute pictures!</p>
+      <h2 data-i18n="home.cardColoring">Coloring Pages</h2><p data-i18n="home.cardColoringD">Print and color 8 cute pictures!</p>
     </a>
     <a class="card section-card" href="quiz.html">
       <div class="art"><svg viewBox="0 0 120 120"><circle cx="60" cy="58" r="44" fill="#ffd60a"/><text x="60" y="78" font-size="56" font-weight="bold" fill="#2b2d42" text-anchor="middle">?</text><circle cx="44" cy="42" r="5" fill="#2b2d42"/><circle cx="76" cy="42" r="5" fill="#2b2d42"/></svg></div>
-      <h2>Fun Quiz</h2><p>10 happy questions — win 3 stars!</p>
+      <h2 data-i18n="home.cardQuiz">Fun Quiz</h2><p data-i18n="home.cardQuizD">10 happy questions — win 3 stars!</p>
     </a>
     <a class="card section-card" href="parents.html">
       <div class="art"><svg viewBox="0 0 120 120"><circle cx="42" cy="44" r="20" fill="#ff9f1c"/><circle cx="78" cy="44" r="20" fill="#4cc9f0"/><circle cx="60" cy="78" r="16" fill="#ff5d8f"/><circle cx="36" cy="42" r="3" fill="#2b2d42"/><circle cx="48" cy="42" r="3" fill="#2b2d42"/><circle cx="72" cy="42" r="3" fill="#2b2d42"/><circle cx="84" cy="42" r="3" fill="#2b2d42"/><circle cx="55" cy="76" r="2.5" fill="#2b2d42"/><circle cx="65" cy="76" r="2.5" fill="#2b2d42"/></svg></div>
-      <h2>For Parents</h2><p>How to learn together — safe and free.</p>
+      <h2 data-i18n="home.cardParents">For Parents</h2><p data-i18n="home.cardParentsD">How to learn together — safe and free.</p>
     </a>
   </div>
 </main>
@@ -85,9 +86,9 @@
 <footer class="site-footer">
   <strong>WintWorks Kids</strong>
   <nav class="foot-nav">
-    <a href="index.html">Home</a><a href="colors.html">Colors</a><a href="numbers.html">Numbers</a><a href="animals.html">Animals</a><a href="shapes.html">Shapes</a><a href="alphabet.html">Alphabet</a><a href="coloring.html">Coloring</a><a href="quiz.html">Quiz</a><a href="parents.html">For Parents</a>
+    <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
   </nav>
-  <p>Made with love for little learners. Free forever. No ads, no tracking.</p>
+  <p data-i18n="footer.tag">Made with love for little learners. Free forever. No ads, no tracking.</p>
 </footer>
 <script src="js/app.js"></script>
 </body>

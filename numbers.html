@@ -3,94 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learn Numbers 1–10 — WintWorks Kids</title>
+<title data-i18n="title.numbers">Learn Numbers 1–10 — WintWorks Kids</title>
 <meta name="description" content="Count from 1 to 10 with big number cards, dots to count, and fun examples. Tap a card to hear the number!">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
-    <a class="logo" href="index.html"><span class="w1">Wint</span><span class="w2">Works</span> <span class="w3">Kids</span><small>LEARN • PLAY • COLOR</small></a>
+    <a class="logo" href="index.html"><span class="w1">Wint</span><span class="w2">Works</span> <span class="w3">Kids</span><small data-i18n="logo.tag">LEARN • PLAY • COLOR</small></a>
+    <div class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" data-lang-btn="en" class="active">English</button><button type="button" data-lang-btn="ar">العربية</button></div>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="colors.html">Colors</a><a href="numbers.html" class="active">Numbers</a><a href="animals.html">Animals</a><a href="shapes.html">Shapes</a><a href="alphabet.html">Alphabet</a><a href="coloring.html">Coloring</a><a href="quiz.html">Quiz</a><a href="parents.html">For Parents</a>
+      <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" class="active" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <h1 class="page-title">🔢 Numbers 1 to 10!</h1>
-  <p class="page-sub">Tap a card to hear the number — then count the dots out loud!</p>
+  <h1 class="page-title" data-i18n="numbers.title">🔢 Numbers 1 to 10!</h1>
+  <p class="page-sub" data-i18n="numbers.sub">Tap a card to hear the number — then count the dots out loud!</p>
 
   <div class="grid">
-    <article class="card" data-say="One">
+    <article class="card" data-say="One" data-say-en="One" data-say-ar="واحد">
       <div class="letter" style="color:#ef476f">1</div>
-      <h2 class="big-word">One</h2>
+      <h2 class="big-word" data-en="One" data-ar="واحد">One</h2>
       <div class="dots"><span></span></div>
-      <p class="example">1 — One Sun ☀️</p>
-      <button class="speak-btn" data-speak="One" type="button">🔊 Hear it!</button>
+      <p class="example" data-en="1 — One Sun ☀️" data-ar="1 — شمس واحدة ☀️">1 — One Sun ☀️</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="One" data-speak-en="One" data-speak-ar="واحد" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Two">
+    <article class="card" data-say="Two" data-say-en="Two" data-say-ar="اثنان">
       <div class="letter" style="color:#ff9f1c">2</div>
-      <h2 class="big-word">Two</h2>
+      <h2 class="big-word" data-en="Two" data-ar="اثنان">Two</h2>
       <div class="dots"><span></span><span></span></div>
-      <p class="example">2 — Two Shoes 👟👟</p>
-      <button class="speak-btn" data-speak="Two" type="button">🔊 Hear it!</button>
+      <p class="example" data-en="2 — Two Shoes 👟👟" data-ar="2 — حذاءان 👟👟">2 — Two Shoes 👟👟</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Two" data-speak-en="Two" data-speak-ar="اثنان" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Three">
+    <article class="card" data-say="Three" data-say-en="Three" data-say-ar="ثلاثة">
       <div class="letter" style="color:#ffd60a">3</div>
-      <h2 class="big-word">Three</h2>
+      <h2 class="big-word" data-en="Three" data-ar="ثلاثة">Three</h2>
       <div class="dots"><span></span><span></span><span></span></div>
-      <p class="example">3 — Three Apples 🍎🍎🍎</p>
-      <button class="speak-btn" data-speak="Three" type="button">🔊 Hear it!</button>
+      <p class="example" data-en="3 — Three Apples 🍎🍎🍎" data-ar="3 — 3 تفاحات 🍎🍎🍎">3 — Three Apples 🍎🍎🍎</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Three" data-speak-en="Three" data-speak-ar="ثلاثة" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Four">
+    <article class="card" data-say="Four" data-say-en="Four" data-say-ar="أربعة">
       <div class="letter" style="color:#52b788">4</div>
-      <h2 class="big-word">Four</h2>
+      <h2 class="big-word" data-en="Four" data-ar="أربعة">Four</h2>
       <div class="dots"><span></span><span></span><span></span><span></span></div>
-      <p class="example">4 — Four Wheels 🚗</p>
-      <button class="speak-btn" data-speak="Four" type="button">🔊 Hear it!</button>
+      <p class="example" data-en="4 — Four Wheels 🚗" data-ar="4 — 4 عجلات 🚗">4 — Four Wheels 🚗</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Four" data-speak-en="Four" data-speak-ar="أربعة" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Five">
+    <article class="card" data-say="Five" data-say-en="Five" data-say-ar="خمسة">
       <div class="letter" style="color:#4cc9f0">5</div>
-      <h2 class="big-word">Five</h2>
+      <h2 class="big-word" data-en="Five" data-ar="خمسة">Five</h2>
       <div class="dots"><span></span><span></span><span></span><span></span><span></span></div>
-      <p class="example">5 — Five Fingers ✋</p>
-      <button class="speak-btn" data-speak="Five" type="button">🔊 Hear it!</button>
+      <p class="example" data-en="5 — Five Fingers ✋" data-ar="5 — 5 أصابع ✋">5 — Five Fingers ✋</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Five" data-speak-en="Five" data-speak-ar="خمسة" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Six">
+    <article class="card" data-say="Six" data-say-en="Six" data-say-ar="ستة">
       <div class="letter" style="color:#7b2fbe">6</div>
-      <h2 class="big-word">Six</h2>
+      <h2 class="big-word" data-en="Six" data-ar="ستة">Six</h2>
       <div class="dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <p class="example">6 — Six Legs on an Ant 🐜</p>
-      <button class="speak-btn" data-speak="Six" type="button">🔊 Hear it!</button>
+      <p class="example" data-en="6 — Six Legs on an Ant 🐜" data-ar="6 — 6 أرجل النملة 🐜">6 — Six Legs on an Ant 🐜</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Six" data-speak-en="Six" data-speak-ar="ستة" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Seven">
+    <article class="card" data-say="Seven" data-say-en="Seven" data-say-ar="سبعة">
       <div class="letter" style="color:#ff5d8f">7</div>
-      <h2 class="big-word">Seven</h2>
+      <h2 class="big-word" data-en="Seven" data-ar="سبعة">Seven</h2>
       <div class="dots"><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span></div>
-      <p class="example">7 — Seven Colors in a Rainbow 🌈</p>
-      <button class="speak-btn" data-speak="Seven" type="button">🔊 Hear it!</button>
+      <p class="example" data-en="7 — Seven Colors in a Rainbow 🌈" data-ar="7 — 7 ألوان قوس قزح 🌈">7 — Seven Colors in a Rainbow 🌈</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Seven" data-speak-en="Seven" data-speak-ar="سبعة" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Eight">
+    <article class="card" data-say="Eight" data-say-en="Eight" data-say-ar="ثمانية">
       <div class="letter" style="color:#06d6a0">8</div>
-      <h2 class="big-word">Eight</h2>
+      <h2 class="big-word" data-en="Eight" data-ar="ثمانية">Eight</h2>
       <div class="dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <p class="example">8 — Eight Legs on a Spider 🕷️</p>
-      <button class="speak-btn" data-speak="Eight" type="button">🔊 Hear it!</button>
+      <p class="example" data-en="8 — Eight Legs on a Spider 🕷️" data-ar="8 — 8 أرجل العنكبوت 🕷️">8 — Eight Legs on a Spider 🕷️</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Eight" data-speak-en="Eight" data-speak-ar="ثمانية" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Nine">
+    <article class="card" data-say="Nine" data-say-en="Nine" data-say-ar="تسعة">
       <div class="letter" style="color:#ff9f1c">9</div>
-      <h2 class="big-word">Nine</h2>
+      <h2 class="big-word" data-en="Nine" data-ar="تسعة">Nine</h2>
       <div class="dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <p class="example">9 — Nine Lives of a Cat 🐱</p>
-      <button class="speak-btn" data-speak="Nine" type="button">🔊 Hear it!</button>
+      <p class="example" data-en="9 — Nine Lives of a Cat 🐱" data-ar="9 — 9 حياة القطة 🐱">9 — Nine Lives of a Cat 🐱</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Nine" data-speak-en="Nine" data-speak-ar="تسعة" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Ten">
+    <article class="card" data-say="Ten" data-say-en="Ten" data-say-ar="عشرة">
       <div class="letter" style="color:#4cc9f0">10</div>
-      <h2 class="big-word">Ten</h2>
+      <h2 class="big-word" data-en="Ten" data-ar="عشرة">Ten</h2>
       <div class="dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <p class="example">10 — Ten Little Toes 🦶</p>
-      <button class="speak-btn" data-speak="Ten" type="button">🔊 Hear it!</button>
+      <p class="example" data-en="10 — Ten Little Toes 🦶" data-ar="10 — 10 أصابع قدم صغيرة 🦶">10 — Ten Little Toes 🦶</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Ten" data-speak-en="Ten" data-speak-ar="عشرة" type="button">🔊 Hear it!</button>
     </article>
   </div>
 </main>
@@ -98,9 +99,9 @@
 <footer class="site-footer">
   <strong>WintWorks Kids</strong>
   <nav class="foot-nav">
-    <a href="index.html">Home</a><a href="colors.html">Colors</a><a href="numbers.html">Numbers</a><a href="animals.html">Animals</a><a href="shapes.html">Shapes</a><a href="alphabet.html">Alphabet</a><a href="coloring.html">Coloring</a><a href="quiz.html">Quiz</a><a href="parents.html">For Parents</a>
+    <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
   </nav>
-  <p>Made with love for little learners. Free forever. No ads, no tracking.</p>
+  <p data-i18n="footer.tag">Made with love for little learners. Free forever. No ads, no tracking.</p>
 </footer>
 <script src="js/app.js"></script>
 </body>

@@ -3,72 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learn Shapes — WintWorks Kids</title>
+<title data-i18n="title.shapes">Learn Shapes — WintWorks Kids</title>
 <meta name="description" content="Learn 8 shapes — circle, square, triangle, star, heart, oval, rectangle and diamond — with big drawings and real-life examples.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
-    <a class="logo" href="index.html"><span class="w1">Wint</span><span class="w2">Works</span> <span class="w3">Kids</span><small>LEARN • PLAY • COLOR</small></a>
+    <a class="logo" href="index.html"><span class="w1">Wint</span><span class="w2">Works</span> <span class="w3">Kids</span><small data-i18n="logo.tag">LEARN • PLAY • COLOR</small></a>
+    <div class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" data-lang-btn="en" class="active">English</button><button type="button" data-lang-btn="ar">العربية</button></div>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="colors.html">Colors</a><a href="numbers.html">Numbers</a><a href="animals.html">Animals</a><a href="shapes.html" class="active">Shapes</a><a href="alphabet.html">Alphabet</a><a href="coloring.html">Coloring</a><a href="quiz.html">Quiz</a><a href="parents.html">For Parents</a>
+      <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" class="active" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <h1 class="page-title">⭐ Learn Shapes!</h1>
-  <p class="page-sub">Tap a card to hear the shape — shapes are everywhere around you!</p>
+  <h1 class="page-title" data-i18n="shapes.title">⭐ Learn Shapes!</h1>
+  <p class="page-sub" data-i18n="shapes.sub">Tap a card to hear the shape — shapes are everywhere around you!</p>
 
   <div class="grid">
-    <article class="card" data-say="Circle">
+    <article class="card" data-say="Circle" data-say-en="Circle" data-say-ar="دائرة">
       <div class="art"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="#ef476f"/><circle cx="46" cy="50" r="6" fill="#fff"/><circle cx="46" cy="50" r="3" fill="#2b2d42"/><circle cx="74" cy="50" r="6" fill="#fff"/><circle cx="74" cy="50" r="3" fill="#2b2d42"/><path d="M46 72 Q60 84 74 72" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
-      <h2 class="big-word">Circle</h2>
-      <p class="example">Like a Ball ⚽</p>
-      <button class="speak-btn" data-speak="Circle" type="button">🔊 Hear it!</button>
+      <h2 class="big-word" data-en="Circle" data-ar="دائرة">Circle</h2>
+      <p class="example" data-en="Like a Ball ⚽" data-ar="مثل الكرة ⚽">Like a Ball ⚽</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Circle" data-speak-en="Circle" data-speak-ar="دائرة" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Square">
+    <article class="card" data-say="Square" data-say-en="Square" data-say-ar="مربع">
       <div class="art"><svg viewBox="0 0 120 120"><rect x="20" y="20" width="80" height="80" rx="12" fill="#4cc9f0"/><circle cx="44" cy="50" r="5" fill="#2b2d42"/><circle cx="76" cy="50" r="5" fill="#2b2d42"/><path d="M44 72 Q60 84 76 72" stroke="#2b2d42" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
-      <h2 class="big-word">Square</h2>
-      <p class="example">Like a Box 📦</p>
-      <button class="speak-btn" data-speak="Square" type="button">🔊 Hear it!</button>
+      <h2 class="big-word" data-en="Square" data-ar="مربع">Square</h2>
+      <p class="example" data-en="Like a Box 📦" data-ar="مثل الصندوق 📦">Like a Box 📦</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Square" data-speak-en="Square" data-speak-ar="مربع" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Triangle">
+    <article class="card" data-say="Triangle" data-say-en="Triangle" data-say-ar="مثلث">
       <div class="art"><svg viewBox="0 0 120 120"><path d="M60 14 L106 102 L14 102 Z" fill="#ffd60a"/><circle cx="50" cy="72" r="5" fill="#2b2d42"/><circle cx="72" cy="72" r="5" fill="#2b2d42"/><path d="M50 84 Q61 92 72 84" stroke="#2b2d42" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
-      <h2 class="big-word">Triangle</h2>
-      <p class="example">Like a Pizza Slice 🍕</p>
-      <button class="speak-btn" data-speak="Triangle" type="button">🔊 Hear it!</button>
+      <h2 class="big-word" data-en="Triangle" data-ar="مثلث">Triangle</h2>
+      <p class="example" data-en="Like a Pizza Slice 🍕" data-ar="مثل شريحة البيتزا 🍕">Like a Pizza Slice 🍕</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Triangle" data-speak-en="Triangle" data-speak-ar="مثلث" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Star">
+    <article class="card" data-say="Star" data-say-en="Star" data-say-ar="نجمة">
       <div class="art"><svg viewBox="0 0 120 120"><path d="M60 12 L74 46 L110 48 L82 70 L92 106 L60 86 L28 106 L38 70 L10 48 L46 46 Z" fill="#ff9f1c"/><circle cx="50" cy="58" r="4" fill="#2b2d42"/><circle cx="70" cy="58" r="4" fill="#2b2d42"/><path d="M50 68 Q60 76 70 68" stroke="#2b2d42" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
-      <h2 class="big-word">Star</h2>
-      <p class="example">Like a Starfish ⭐</p>
-      <button class="speak-btn" data-speak="Star" type="button">🔊 Hear it!</button>
+      <h2 class="big-word" data-en="Star" data-ar="نجمة">Star</h2>
+      <p class="example" data-en="Like a Starfish ⭐" data-ar="مثل نجم البحر ⭐">Like a Starfish ⭐</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Star" data-speak-en="Star" data-speak-ar="نجمة" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Heart">
+    <article class="card" data-say="Heart" data-say-en="Heart" data-say-ar="قلب">
       <div class="art"><svg viewBox="0 0 120 120"><path d="M60 100 C20 70 14 40 34 26 C46 18 58 26 60 36 C62 26 74 18 86 26 C106 40 100 70 60 100 Z" fill="#ff5d8f"/><circle cx="44" cy="48" r="5" fill="#2b2d42"/><circle cx="72" cy="48" r="5" fill="#2b2d42"/><path d="M46 62 Q60 72 70 62" stroke="#2b2d42" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
-      <h2 class="big-word">Heart</h2>
-      <p class="example">It means Love ❤️</p>
-      <button class="speak-btn" data-speak="Heart" type="button">🔊 Hear it!</button>
+      <h2 class="big-word" data-en="Heart" data-ar="قلب">Heart</h2>
+      <p class="example" data-en="It means Love ❤️" data-ar="تعني الحب ❤️">It means Love ❤️</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Heart" data-speak-en="Heart" data-speak-ar="قلب" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Oval">
+    <article class="card" data-say="Oval" data-say-en="Oval" data-say-ar="بيضاوي">
       <div class="art"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="60" rx="44" ry="34" fill="#52b788"/><circle cx="46" cy="54" r="5" fill="#2b2d42"/><circle cx="74" cy="54" r="5" fill="#2b2d42"/><path d="M46 68 Q60 78 74 68" stroke="#2b2d42" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
-      <h2 class="big-word">Oval</h2>
-      <p class="example">Like an Egg 🥚</p>
-      <button class="speak-btn" data-speak="Oval" type="button">🔊 Hear it!</button>
+      <h2 class="big-word" data-en="Oval" data-ar="بيضاوي">Oval</h2>
+      <p class="example" data-en="Like an Egg 🥚" data-ar="مثل البيضة 🥚">Like an Egg 🥚</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Oval" data-speak-en="Oval" data-speak-ar="بيضاوي" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Rectangle">
+    <article class="card" data-say="Rectangle" data-say-en="Rectangle" data-say-ar="مستطيل">
       <div class="art"><svg viewBox="0 0 120 120"><rect x="16" y="30" width="88" height="60" rx="10" fill="#7b2fbe"/><circle cx="44" cy="56" r="5" fill="#fff"/><circle cx="76" cy="56" r="5" fill="#fff"/><path d="M44 70 Q60 80 76 70" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
-      <h2 class="big-word">Rectangle</h2>
-      <p class="example">Like a Door 🚪</p>
-      <button class="speak-btn" data-speak="Rectangle" type="button">🔊 Hear it!</button>
+      <h2 class="big-word" data-en="Rectangle" data-ar="مستطيل">Rectangle</h2>
+      <p class="example" data-en="Like a Door 🚪" data-ar="مثل الباب 🚪">Like a Door 🚪</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Rectangle" data-speak-en="Rectangle" data-speak-ar="مستطيل" type="button">🔊 Hear it!</button>
     </article>
-    <article class="card" data-say="Diamond">
+    <article class="card" data-say="Diamond" data-say-en="Diamond" data-say-ar="معيّن">
       <div class="art"><svg viewBox="0 0 120 120"><path d="M60 12 L104 60 L60 108 L16 60 Z" fill="#06d6a0"/><circle cx="48" cy="56" r="5" fill="#2b2d42"/><circle cx="72" cy="56" r="5" fill="#2b2d42"/><path d="M48 68 Q60 78 72 68" stroke="#2b2d42" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
-      <h2 class="big-word">Diamond</h2>
-      <p class="example">Like a Kite 🪁</p>
-      <button class="speak-btn" data-speak="Diamond" type="button">🔊 Hear it!</button>
+      <h2 class="big-word" data-en="Diamond" data-ar="معيّن">Diamond</h2>
+      <p class="example" data-en="Like a Kite 🪁" data-ar="مثل الطائرة الورقية 🪁">Like a Kite 🪁</p>
+      <button class="speak-btn" data-i18n="btn.hear" data-speak="Diamond" data-speak-en="Diamond" data-speak-ar="معيّن" type="button">🔊 Hear it!</button>
     </article>
   </div>
 </main>
@@ -76,9 +77,9 @@
 <footer class="site-footer">
   <strong>WintWorks Kids</strong>
   <nav class="foot-nav">
-    <a href="index.html">Home</a><a href="colors.html">Colors</a><a href="numbers.html">Numbers</a><a href="animals.html">Animals</a><a href="shapes.html">Shapes</a><a href="alphabet.html">Alphabet</a><a href="coloring.html">Coloring</a><a href="quiz.html">Quiz</a><a href="parents.html">For Parents</a>
+    <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
   </nav>
-  <p>Made with love for little learners. Free forever. No ads, no tracking.</p>
+  <p data-i18n="footer.tag">Made with love for little learners. Free forever. No ads, no tracking.</p>
 </footer>
 <script src="js/app.js"></script>
 </body>

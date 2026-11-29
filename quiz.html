@@ -3,23 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fun Quiz for Kids — WintWorks Kids</title>
+<title data-i18n="title.quiz">Fun Quiz for Kids — WintWorks Kids</title>
 <meta name="description" content="A fun 10-question quiz for kids: colors, animals, numbers and shapes. Answer, win stars and play again!">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
-    <a class="logo" href="index.html"><span class="w1">Wint</span><span class="w2">Works</span> <span class="w3">Kids</span><small>LEARN • PLAY • COLOR</small></a>
+    <a class="logo" href="index.html"><span class="w1">Wint</span><span class="w2">Works</span> <span class="w3">Kids</span><small data-i18n="logo.tag">LEARN • PLAY • COLOR</small></a>
+    <div class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" data-lang-btn="en" class="active">English</button><button type="button" data-lang-btn="ar">العربية</button></div>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="colors.html">Colors</a><a href="numbers.html">Numbers</a><a href="animals.html">Animals</a><a href="shapes.html">Shapes</a><a href="alphabet.html">Alphabet</a><a href="coloring.html">Coloring</a><a href="quiz.html" class="active">Quiz</a><a href="parents.html">For Parents</a>
+      <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="quiz.html" class="active" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <h1 class="page-title">🎉 Fun Quiz!</h1>
-  <p class="page-sub">10 happy questions. Can you win 3 stars?</p>
+  <h1 class="page-title" data-i18n="quiz.title">🎉 Fun Quiz!</h1>
+  <p class="page-sub" data-i18n="quiz.sub">10 happy questions. Can you win 3 stars?</p>
 
   <div class="quiz-box" id="quiz-box">
     <div class="progress"><div id="quiz-bar"></div></div>
@@ -30,20 +31,20 @@
   </div>
 
   <div class="quiz-box" id="quiz-end" style="display:none">
-    <h2>Quiz Finished!</h2>
+    <h2 data-i18n="quiz.endTitle">Quiz Finished!</h2>
     <div class="stars" id="quiz-stars">★★★</div>
     <p class="quiz-score" id="quiz-final"></p>
-    <p style="margin:.6rem 0 1rem;color:var(--soft);font-weight:700">Ask a grown-up to play with you and try again!</p>
-    <button class="btn pink" id="quiz-again" type="button">🔄 Play Again</button>
+    <p style="margin:.6rem 0 1rem;color:var(--soft);font-weight:700" data-i18n="quiz.endNote">Ask a grown-up to play with you and try again!</p>
+    <button class="btn pink" id="quiz-again" type="button" data-i18n="quiz.again">🔄 Play Again</button>
   </div>
 </main>
 
 <footer class="site-footer">
   <strong>WintWorks Kids</strong>
   <nav class="foot-nav">
-    <a href="index.html">Home</a><a href="colors.html">Colors</a><a href="numbers.html">Numbers</a><a href="animals.html">Animals</a><a href="shapes.html">Shapes</a><a href="alphabet.html">Alphabet</a><a href="coloring.html">Coloring</a><a href="quiz.html">Quiz</a><a href="parents.html">For Parents</a>
+    <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
   </nav>
-  <p>Made with love for little learners. Free forever. No ads, no tracking.</p>
+  <p data-i18n="footer.tag">Made with love for little learners. Free forever. No ads, no tracking.</p>
 </footer>
 <script src="js/app.js"></script>
 </body>
