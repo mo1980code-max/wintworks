@@ -167,8 +167,8 @@ h1,h2,h3{line-height:1.15}
 }
 
 /* ---------- language toggle ---------- */
-.lang-toggle{display:flex;gap:.25rem;background:#fff3d6;border-radius:999px;padding:.25rem}
-.lang-toggle button{border:0;background:transparent;font:inherit;font-weight:900;font-size:.9rem;padding:.35rem .8rem;border-radius:999px;cursor:pointer;color:var(--ink)}
+.lang-toggle{display:flex;gap:.35rem;background:#fff3d6;border:2px solid #ffd60a;border-radius:999px;padding:.35rem;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.lang-toggle button{border:0;background:transparent;font:inherit;font-weight:900;font-size:1.1rem;padding:.55rem 1.15rem;border-radius:999px;cursor:pointer;color:var(--ink)}
 .lang-toggle button.active{background:var(--purple);color:#fff}
 .section-head{text-align:center;font-size:clamp(1.4rem,4vw,1.9rem);margin:1.6rem 0 .8rem}
 [dir="rtl"] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif}
