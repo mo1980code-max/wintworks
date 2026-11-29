@@ -34,6 +34,7 @@
     "title.alphabet": { en: "Learn the Alphabet A–Z — WintWorks Kids", ar: "تعلّم الحروف — وينت ووركس للأطفال" },
     "title.coloring": { en: "Coloring Pages — WintWorks Kids", ar: "صفحات التلوين — وينت ووركس للأطفال" },
     "title.quiz":     { en: "Fun Quiz for Kids — WintWorks Kids", ar: "اختبار ممتع للأطفال — وينت ووركس للأطفال" },
+    "title.matching": { en: "Letter Matching Game — WintWorks Kids", ar: "لعبة مطابقة الحروف — وينت ووركس للأطفال" },
     "title.parents":  { en: "For Parents — WintWorks Kids", ar: "للأهل — وينت ووركس للأطفال" },
 
     "home.hero":     { en: "Learn, Play & Color!", ar: "تعلّم، العب ولوّن!" },
@@ -57,6 +58,8 @@
     "home.cardQuizD":  { en: "10 happy questions — win 3 stars!", ar: "10 أسئلة ممتعة — اربح 3 نجوم!" },
     "home.cardParents":  { en: "For Parents", ar: "للأهل" },
     "home.cardParentsD": { en: "How to learn together — safe and free.", ar: "كيف نتعلم معاً — بأمان ومجاناً." },
+    "home.cardMatching":  { en: "Letter Match", ar: "مطابقة الحروف" },
+    "home.cardMatchingD": { en: "Match each letter to its word — a fun game!", ar: "طابق كل حرف مع كلمته — لعبة ممتعة!" },
 
     "colors.title":  { en: "🌈 Learn Colors!", ar: "🌈 تعلّم الألوان!" },
     "colors.sub":    { en: "Tap a card to hear the color. Can you find something this color at home?",
@@ -76,6 +79,7 @@
     "alphabet.arTitle": { en: "Arabic Alphabet", ar: "الحروف العربية" },
     "alphabet.arSub":   { en: "Tap a card to hear the Arabic letter and its word!",
                           ar: "اضغط على بطاقة لتسمع الحرف العربي وكلمته!" },
+    "alphabet.playMatch": { en: "🎮 Play the Letter Matching Game!", ar: "🎮 العب لعبة مطابقة الحروف!" },
     "coloring.title": { en: "🖍️ Coloring Pages!", ar: "🖍️ صفحات التلوين!" },
     "coloring.sub":   { en: "Pick a picture, print it, and color it any way you like!",
                         ar: "اختر صورة واطبعها ولوّنها كما تحب!" },
@@ -95,6 +99,22 @@
     "quiz.finishPerfect": { en: "Amazing! You are a superstar!", ar: "رائع! أنت نجم خارق!" },
     "quiz.finishGood":    { en: "Well done, clever kid!", ar: "أحسنت يا بطل!" },
     "quiz.finishTry":     { en: "Good try! Play again and beat your score!", ar: "محاولة جيدة! العب مجدداً وحسّن نتيجتك!" },
+
+    "match.title":    { en: "🎮 Letter Matching Game!", ar: "🎮 لعبة مطابقة الحروف!" },
+    "match.sub":      { en: "Match each letter to its word — 10 rounds, win 3 stars!",
+                        ar: "طابق كل حرف مع كلمته — 10 جولات، واربح 3 نجوم!" },
+    "match.how":      { en: "Tap the big letter to hear it, then tap the word that starts with that letter. 10 rounds — good luck!",
+                        ar: "اضغط على الحرف الكبير لتسمعه، ثم اضغط على الكلمة التي تبدأ بهذا الحرف. 10 جولات — بالتوفيق!" },
+    "match.play":     { en: "▶ Play!", ar: "▶ العب!" },
+    "match.tap":      { en: "Tap the letter to hear it — then tap the matching word!",
+                        ar: "اضغط على الحرف لتسمعه — ثم اضغط على الكلمة المطابقة!" },
+    "match.round":    { en: "ROUND {n} OF {t}", ar: "الجولة {n} من {t}" },
+    "match.score":    { en: "Score: {s}", ar: "النقاط: {s}" },
+    "match.endTitle": { en: "Game Finished!", ar: "انتهت اللعبة!" },
+    "match.finish":   { en: "You matched {s} out of {t}!", ar: "طابقت {s} من {t}!" },
+    "match.endNote":  { en: "Ask a grown-up to play with you and try again!",
+                        ar: "اطلب من شخص كبير أن يلعب معك وحاول مرة أخرى!" },
+    "match.again":    { en: "🔄 Play Again", ar: "🔄 العب مجدداً" },
 
     "parents.title": { en: "👨‍👩‍👧 For Parents", ar: "👨‍👩‍👧 للأهل" },
     "parents.sub":   { en: "Everything you need to know about learning here — in one minute.",
@@ -357,6 +377,7 @@
     syncAttr("[data-speak-en]", "data-speak");
     renderCotd();
     renderQuiz();
+    renderMatchLang();
   }
 
   /* ---- Language toggle ---- */
@@ -420,6 +441,72 @@
     }
     if (cotdSpeak) cotdSpeak.setAttribute("data-speak", (lang === "ar") ? c.ar : c.name);
   }
+
+
+  /* ---- Letter Matching Game data ----
+     Letter + word pairs, taken exactly from alphabet.html.
+     "letter" is what the big card shows, "word" is the option
+     the player must match, "phrase" is what is spoken when the
+     big letter is tapped (Arabic phrases all have a recorded
+     clip in AUDIO_AR; English phrases use speech synthesis). */
+  var MATCH_EN = [
+  { letter: "Aa", word: "Apple", phrase: "A for Apple" },
+  { letter: "Bb", word: "Ball", phrase: "B for Ball" },
+  { letter: "Cc", word: "Cat", phrase: "C for Cat" },
+  { letter: "Dd", word: "Dog", phrase: "D for Dog" },
+  { letter: "Ee", word: "Egg", phrase: "E for Egg" },
+  { letter: "Ff", word: "Fish", phrase: "F for Fish" },
+  { letter: "Gg", word: "Grapes", phrase: "G for Grapes" },
+  { letter: "Hh", word: "Hat", phrase: "H for Hat" },
+  { letter: "Ii", word: "Ice Cream", phrase: "I for Ice Cream" },
+  { letter: "Jj", word: "Juice", phrase: "J for Juice" },
+  { letter: "Kk", word: "Kite", phrase: "K for Kite" },
+  { letter: "Ll", word: "Lion", phrase: "L for Lion" },
+  { letter: "Mm", word: "Moon", phrase: "M for Moon" },
+  { letter: "Nn", word: "Nose", phrase: "N for Nose" },
+  { letter: "Oo", word: "Octopus", phrase: "O for Octopus" },
+  { letter: "Pp", word: "Penguin", phrase: "P for Penguin" },
+  { letter: "Qq", word: "Queen", phrase: "Q for Queen" },
+  { letter: "Rr", word: "Rainbow", phrase: "R for Rainbow" },
+  { letter: "Ss", word: "Sun", phrase: "S for Sun" },
+  { letter: "Tt", word: "Tree", phrase: "T for Tree" },
+  { letter: "Uu", word: "Umbrella", phrase: "U for Umbrella" },
+  { letter: "Vv", word: "Violin", phrase: "V for Violin" },
+  { letter: "Ww", word: "Whale", phrase: "W for Whale" },
+  { letter: "Xx", word: "Xylophone", phrase: "X for Xylophone" },
+  { letter: "Yy", word: "Yo-yo", phrase: "Y for Yo-yo" },
+  { letter: "Zz", word: "Zebra", phrase: "Z for Zebra" },
+  ];
+  var MATCH_AR = [
+  { letter: "أ", word: "أسد", phrase: "أ أسد" },
+  { letter: "ب", word: "بطة", phrase: "ب بطة" },
+  { letter: "ت", word: "تفاحة", phrase: "ت تفاحة" },
+  { letter: "ث", word: "ثعلب", phrase: "ث ثعلب" },
+  { letter: "ج", word: "جمل", phrase: "ج جمل" },
+  { letter: "ح", word: "حصان", phrase: "ح حصان" },
+  { letter: "خ", word: "خروف", phrase: "خ خروف" },
+  { letter: "د", word: "دب", phrase: "د دب" },
+  { letter: "ذ", word: "ذئب", phrase: "ذ ذئب" },
+  { letter: "ر", word: "رمان", phrase: "ر رمان" },
+  { letter: "ز", word: "زرافة", phrase: "ز زرافة" },
+  { letter: "س", word: "سمكة", phrase: "س سمكة" },
+  { letter: "ش", word: "شمس", phrase: "ش شمس" },
+  { letter: "ص", word: "صقر", phrase: "ص صقر" },
+  { letter: "ض", word: "ضفدع", phrase: "ض ضفدع" },
+  { letter: "ط", word: "طائر", phrase: "ط طائر" },
+  { letter: "ظ", word: "ظرف", phrase: "ظ ظرف" },
+  { letter: "ع", word: "عصفور", phrase: "ع عصفور" },
+  { letter: "غ", word: "غزال", phrase: "غ غزال" },
+  { letter: "ف", word: "فيل", phrase: "ف فيل" },
+  { letter: "ق", word: "قمر", phrase: "ق قمر" },
+  { letter: "ك", word: "كتاب", phrase: "ك كتاب" },
+  { letter: "ل", word: "ليمون", phrase: "ل ليمون" },
+  { letter: "م", word: "موز", phrase: "م موز" },
+  { letter: "ن", word: "نحلة", phrase: "ن نحلة" },
+  { letter: "هـ", word: "هلال", phrase: "هـ هلال" },
+  { letter: "و", word: "وردة", phrase: "و وردة" },
+  { letter: "ي", word: "يد", phrase: "ي يد" },
+  ];
 
   /* ---- Fun Quiz ---- */
   var QUIZ = {
@@ -521,6 +608,127 @@
     qEnd.style.display = "none";
     qBox.style.display = "block";
     renderQuiz();
+  });
+
+  /* ---- Letter Matching Game ----
+     One big letter, 3 word buttons — tap the word that starts with
+     the letter. 10 rounds per game. A correct answer on the first try
+     scores a point; a wrong tap is gently disabled (no point lost)
+     and the player tries again. Speaking uses speak(): tapping the
+     big letter speaks the letter+word phrase (recorded clip in
+     Arabic, synthesis in English); a correct answer speaks the
+     praise clip, a wrong answer speaks "Good try!". Bare Arabic
+     words are never spoken — they have no recorded clips. */
+  function shuffled(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  var mStart = document.getElementById("match-start");
+  var mBox = document.getElementById("match-box");
+  var mEnd = document.getElementById("match-end");
+  var mPlay = document.getElementById("match-play");
+  var mAgain = document.getElementById("match-again");
+  var mNum = document.getElementById("match-num");
+  var mLetter = document.getElementById("match-letter");
+  var mOpts = document.getElementById("match-opts");
+  var mScoreEl = document.getElementById("match-score");
+  var mBar = document.getElementById("match-bar");
+  var mStars = document.getElementById("match-stars");
+  var mFinal = document.getElementById("match-final");
+  var mRounds = [], mIdx = 0, mScoreN = 0, mTried = false, mLocked = false, mState = "start";
+
+  function matchList() { return (lang === "ar") ? MATCH_AR : MATCH_EN; }
+  function matchStart() {
+    mRounds = shuffled(matchList()).slice(0, 10);
+    mIdx = 0; mScoreN = 0; mState = "play";
+    if (mStart) mStart.style.display = "none";
+    if (mEnd) mEnd.style.display = "none";
+    if (mBox) mBox.style.display = "block";
+    renderMatch();
+  }
+  function renderMatch() {
+    if (!mBox) return;
+    if (mState === "start") return;
+    if (mState === "end") {
+      if (mFinal) mFinal.textContent = fmt(tr("match.finish"), { s: mScoreN, t: mRounds.length });
+      return;
+    }
+    mLocked = false; mTried = false;
+    var item = mRounds[mIdx];
+    if (!item) { finishMatch(); return; }
+    if (mNum) mNum.textContent = fmt(tr("match.round"), { n: mIdx + 1, t: mRounds.length });
+    if (mLetter) mLetter.textContent = item.letter;
+    if (mOpts) {
+      mOpts.innerHTML = "";
+      var wrongs = shuffled(matchList().filter(function (e) { return e.word !== item.word; })).slice(0, 2);
+      shuffled([item.word, wrongs[0].word, wrongs[1].word]).forEach(function (w) {
+        var b = document.createElement("button");
+        b.className = "quiz-opt";
+        b.type = "button";
+        b.textContent = w;
+        b.addEventListener("click", function () { answerMatch(w, b); });
+        mOpts.appendChild(b);
+      });
+    }
+    if (mScoreEl) mScoreEl.textContent = fmt(tr("match.score"), { s: mScoreN });
+    if (mBar) mBar.style.width = (mIdx / mRounds.length * 100) + "%";
+  }
+  /* Language toggle mid-game: restart a fresh game in the new
+     language (like the quiz re-renders via renderQuiz). On the end
+     screen, just re-render the score text in the new language. */
+  function renderMatchLang() {
+    if (!mBox) return;
+    if (mState === "play") { matchStart(); return; }
+    if (mState === "end" && mFinal) {
+      mFinal.textContent = fmt(tr("match.finish"), { s: mScoreN, t: mRounds.length });
+    }
+  }
+  function answerMatch(word, btn) {
+    if (mLocked) return;
+    var item = mRounds[mIdx];
+    if (!item) return;
+    if (word === item.word) {
+      mLocked = true;
+      if (!mTried) mScoreN++;
+      btn.classList.add("correct");
+      var btns = mOpts.querySelectorAll(".quiz-opt");
+      btns.forEach(function (b) { b.disabled = true; });
+      speak(tr("quiz.great"));
+      if (mScoreEl) mScoreEl.textContent = fmt(tr("match.score"), { s: mScoreN });
+      setTimeout(function () {
+        mIdx++;
+        if (mIdx >= mRounds.length) finishMatch(); else renderMatch();
+      }, 1300);
+    } else {
+      mTried = true;
+      btn.classList.add("wrong");
+      btn.classList.add("shake");
+      btn.disabled = true;
+      speak(tr("quiz.try"));
+    }
+  }
+  function finishMatch() {
+    if (!mBox || !mEnd) return;
+    mState = "end";
+    mBox.style.display = "none";
+    mEnd.style.display = "block";
+    var stars = mScoreN >= 9 ? 3 : mScoreN >= 6 ? 2 : mScoreN >= 3 ? 1 : 0;
+    if (mStars) mStars.textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+    if (mFinal) mFinal.textContent = fmt(tr("match.finish"), { s: mScoreN, t: mRounds.length });
+    if (mBar) mBar.style.width = "100%";
+    if (mScoreN === mRounds.length) speak(tr("quiz.finishPerfect"));
+    else if (mScoreN >= 6) speak(tr("quiz.finishGood"));
+    else speak(tr("quiz.try"));
+  }
+  if (mPlay) mPlay.addEventListener("click", matchStart);
+  if (mAgain) mAgain.addEventListener("click", matchStart);
+  if (mLetter) mLetter.addEventListener("click", function () {
+    var item = mRounds[mIdx];
+    if (item) speak(item.phrase);
   });
 
   /* ---- Initial render in the stored (or default English) language ---- */
