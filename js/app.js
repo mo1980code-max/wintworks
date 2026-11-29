@@ -179,7 +179,102 @@
     } catch (e) { /* no voices: fall back to lang only */ }
     return null;
   }
-  function speak(text) {
+  /* ---- Pre-recorded Arabic audio ----
+     Real Arabic voice clips (audio/ar/*.mp3). Used first for Arabic
+     text so the words sound Arabic even on devices with no Arabic
+     TTS voice installed at all. Falls back to speechSynthesis. */
+  var AUDIO_AR = {
+    "أ أسد": "audio/ar/alif-asad.mp3",
+    "أبيض": "audio/ar/abyad.mp3",
+    "أحسنت يا بطل!": "audio/ar/ahsant-batal.mp3",
+    "أحسنت!": "audio/ar/ahsant.mp3",
+    "أحمر": "audio/ar/ahmar.mp3",
+    "أخضر": "audio/ar/akhdar.mp3",
+    "أربعة": "audio/ar/arbaa.mp3",
+    "أزرق": "audio/ar/azraq.mp3",
+    "أسد": "audio/ar/asad.mp3",
+    "أسود": "audio/ar/aswad.mp3",
+    "أصفر": "audio/ar/asfar.mp3",
+    "أي حيوان يقول «زئير»؟": "audio/ar/q-roar.mp3",
+    "أي شكل له 3 أضلاع؟": "audio/ar/q-3-sides.mp3",
+    "اثنان": "audio/ar/ithnan.mp3",
+    "ب بطة": "audio/ar/ba-batta.mp3",
+    "برتقالي": "audio/ar/burtuqali.mp3",
+    "بطة": "audio/ar/batta.mp3",
+    "بطّ!": "audio/ar/batt.mp3",
+    "بقرة": "audio/ar/baqara.mp3",
+    "بنفسجي": "audio/ar/banafsaji.mp3",
+    "بني": "audio/ar/bunni.mp3",
+    "بيضاوي": "audio/ar/baydawi.mp3",
+    "ت تفاحة": "audio/ar/ta-tuffaha.mp3",
+    "تسعة": "audio/ar/tisaa.mp3",
+    "ث ثعلب": "audio/ar/tha-thalab.mp3",
+    "ثلاثة": "audio/ar/thalatha.mp3",
+    "ثمانية": "audio/ar/thamaniya.mp3",
+    "ج جمل": "audio/ar/jim-jamal.mp3",
+    "ح حصان": "audio/ar/ha-hisan.mp3",
+    "خ خروف": "audio/ar/kha-kharuf.mp3",
+    "خمسة": "audio/ar/khamsa.mp3",
+    "خنزير": "audio/ar/khinzir.mp3",
+    "خوار!": "audio/ar/khuwar.mp3",
+    "د دب": "audio/ar/dal-dubb.mp3",
+    "دائرة": "audio/ar/daira.mp3",
+    "ذ ذئب": "audio/ar/dhal-dhib.mp3",
+    "ذهبي": "audio/ar/dhahabi.mp3",
+    "ر رمان": "audio/ar/ra-rumman.mp3",
+    "رائع! أنت نجم خارق!": "audio/ar/rai-najm.mp3",
+    "رمادي": "audio/ar/ramadi.mp3",
+    "ز زرافة": "audio/ar/zay-zarafa.mp3",
+    "س سمكة": "audio/ar/sin-samaka.mp3",
+    "سبعة": "audio/ar/sabaa.mp3",
+    "ستة": "audio/ar/sitta.mp3",
+    "سمكة": "audio/ar/samaka.mp3",
+    "ش شمس": "audio/ar/shin-shams.mp3",
+    "ص صقر": "audio/ar/sad-saqr.mp3",
+    "ض ضفدع": "audio/ar/dad-difdaa.mp3",
+    "ضفدع": "audio/ar/difdaa.mp3",
+    "ط طائر": "audio/ar/tah-taair.mp3",
+    "طائر": "audio/ar/taair.mp3",
+    "ظ ظرف": "audio/ar/dha-dharf.mp3",
+    "ع عصفور": "audio/ar/ayn-usfur.mp3",
+    "عشرة": "audio/ar/ashara.mp3",
+    "غ غزال": "audio/ar/ghayn-ghazal.mp3",
+    "ف فيل": "audio/ar/fa-fiil.mp3",
+    "فيل": "audio/ar/fiil.mp3",
+    "ق قمر": "audio/ar/qaf-qamar.mp3",
+    "قرد": "audio/ar/qird.mp3",
+    "قطة": "audio/ar/qitta.mp3",
+    "قلب": "audio/ar/qalb.mp3",
+    "ك كتاب": "audio/ar/kaf-kitab.mp3",
+    "كلب": "audio/ar/kalb.mp3",
+    "كم تفاحة في 3 + 2؟": "audio/ar/q-3-plus-2.mp3",
+    "كم رجلاً للعنكبوت؟": "audio/ar/q-spider-legs.mp3",
+    "ل ليمون": "audio/ar/lam-laymun.mp3",
+    "م موز": "audio/ar/mim-mawz.mp3",
+    "ما أول حرف في كلمة Apple؟": "audio/ar/q-apple-letter.mp3",
+    "ما اللون الذي تحصل عليه عند خلط الأزرق والأصفر؟": "audio/ar/q-mix-blue-yellow.mp3",
+    "ما شكل الكرة؟": "audio/ar/q-ball-shape.mp3",
+    "ما صوت البقرة؟": "audio/ar/q-cow-sound.mp3",
+    "ما لون السماء في يوم مشمس؟": "audio/ar/q-sky-color.mp3",
+    "ما لون الموز؟": "audio/ar/q-banana-color.mp3",
+    "مثلث": "audio/ar/muthallath.mp3",
+    "محاولة جيدة!": "audio/ar/muhawala-jayyida.mp3",
+    "محاولة جيدة! العب مجدداً وحسّن نتيجتك!": "audio/ar/muhawala-retry.mp3",
+    "مربع": "audio/ar/murabbaa.mp3",
+    "مستطيل": "audio/ar/mustatiil.mp3",
+    "معيّن": "audio/ar/muayyan.mp3",
+    "مواء!": "audio/ar/muwaa.mp3",
+    "ن نحلة": "audio/ar/nun-nahla.mp3",
+    "نباح!": "audio/ar/nubah.mp3",
+    "نجمة": "audio/ar/najma.mp3",
+    "نحلة": "audio/ar/nahla.mp3",
+    "هـ هلال": "audio/ar/ha-hilal.mp3",
+    "و وردة": "audio/ar/waw-warda.mp3",
+    "واحد": "audio/ar/wahid.mp3",
+    "وردي": "audio/ar/wardi.mp3",
+    "ي يد": "audio/ar/ya-yad.mp3"
+  };
+  function speakViaSynthesis(text) {
     try {
       if (!("speechSynthesis" in window)) return false;
       window.speechSynthesis.cancel();
@@ -193,6 +288,23 @@
       window.speechSynthesis.speak(u);
       return true;
     } catch (e) { return false; }
+  }
+  var currentClip = null;
+  function speak(text) {
+    try {
+      var file = AUDIO_AR[text];
+      if (file && typeof Audio !== "undefined") {
+        if (currentClip) { try { currentClip.pause(); } catch (e) {} }
+        if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+        var a = new Audio(file);
+        currentClip = a;
+        a.onerror = function () { speakViaSynthesis(text); };
+        var p = a.play();
+        if (p && p.catch) p.catch(function () { speakViaSynthesis(text); });
+        return true;
+      }
+    } catch (e) { /* fall through to synthesis */ }
+    return speakViaSynthesis(text);
   }
   /* Warm up the voice list (Chrome loads voices asynchronously). */
   try {
