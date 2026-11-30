@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="title.matching">Letter Matching Game — WintWorks Kids</title>
 <meta name="description" content="A fun letter matching game for kids: tap the big letter to hear it, then tap the word that starts with it. 10 rounds, win 3 stars!">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 <style>
 .match-letter{font-size:5rem;font-weight:900;line-height:1.1;background:#fff;border:4px solid var(--yellow);border-radius:24px;padding:.3rem 1.8rem;cursor:pointer;box-shadow:var(--shadow);margin:.4rem 0 .8rem;font-family:inherit;color:var(--ink)}
 .match-letter:active{transform:scale(.95)}
@@ -18,9 +18,9 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="logo" href="index.html"><span class="w1">Wint</span><span class="w2">Works</span> <span class="w3">Kids</span><small data-i18n="logo.tag">LEARN • PLAY • COLOR</small></a>
-    <div class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" data-lang-btn="en" class="active">English</button><button type="button" data-lang-btn="ar">العربية</button></div>
+    <div class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" data-lang-btn="en">English</button><button type="button" data-lang-btn="ar" class="active">العربية</button></div>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
+      <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="worksheets.html" data-i18n="nav.worksheets">Worksheets</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
     </nav>
   </div>
 </header>
@@ -48,7 +48,7 @@
     <h2 data-i18n="match.endTitle">Game Finished!</h2>
     <div class="stars" id="match-stars">★★★</div>
     <p class="quiz-score" id="match-final"></p>
-    <p style="margin:.6rem 0 1rem;color:var(--soft);font-weight:700" data-i18n="match.endNote">Ask a grown-up to play with you and try again!</p>
+    <p id="match-note" style="margin:.6rem 0 1rem;color:var(--soft);font-weight:700" data-i18n="match.endNote">Ask a grown-up to play with you and try again!</p>
     <button class="btn pink" id="match-again" type="button" data-i18n="match.again">🔄 Play Again</button>
   </div>
 </main>
@@ -56,10 +56,10 @@
 <footer class="site-footer">
   <strong>WintWorks Kids</strong>
   <nav class="foot-nav">
-    <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
+    <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="worksheets.html" data-i18n="nav.worksheets">Worksheets</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
   </nav>
   <p data-i18n="footer.tag">Made with love for little learners. Free forever. No ads, no tracking.</p>
 </footer>
-<script src="js/app.js?v=5"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>

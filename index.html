@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="title.index">WintWorks Kids — Learn, Play &amp; Color!</title>
 <meta name="description" content="WintWorks Kids is a free, fun learning website for children aged 3–7. Learn colors, numbers, animals, shapes and the alphabet with big colorful cards, cute drawings and printable coloring pages.">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
     <a class="logo" href="index.html"><span class="w1">Wint</span><span class="w2">Works</span> <span class="w3">Kids</span><small data-i18n="logo.tag">LEARN • PLAY • COLOR</small></a>
-    <div class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" data-lang-btn="en" class="active">English</button><button type="button" data-lang-btn="ar">العربية</button></div>
+    <div class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" data-lang-btn="en">English</button><button type="button" data-lang-btn="ar" class="active">العربية</button></div>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="index.html" class="active" data-i18n="nav.home">Home</a>
       <a href="colors.html" data-i18n="nav.colors">Colors</a>
@@ -19,7 +19,7 @@
       <a href="animals.html" data-i18n="nav.animals">Animals</a>
       <a href="shapes.html" data-i18n="nav.shapes">Shapes</a>
       <a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a>
-      <a href="coloring.html" data-i18n="nav.coloring">Coloring</a>
+      <a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="worksheets.html" data-i18n="nav.worksheets">Worksheets</a>
       <a href="quiz.html" data-i18n="nav.quiz">Quiz</a>
       <a href="parents.html" data-i18n="nav.parents">For Parents</a>
     </nav>
@@ -28,13 +28,33 @@
 
 <main class="wrap">
   <section class="hero">
-    <h1 data-i18n="home.hero">Learn, Play &amp; Color!</h1>
-    <p data-i18n="home.heroSub">Big bright cards, cute animals and happy colors — made for little learners.</p>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#ffd60a"/><circle cx="38" cy="44" r="5" fill="#2b2d42"/><circle cx="62" cy="44" r="5" fill="#2b2d42"/><path d="M35 62 Q50 74 65 62" stroke="#2b2d42" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M50 12 L56 26 L72 26 L59 36 L64 52 L50 42 L36 52 L41 36 L28 26 L44 26 Z" fill="#ff9f1c"/></svg>
-      <svg viewBox="0 0 100 100"><ellipse cx="50" cy="55" rx="34" ry="28" fill="#ff5d8f"/><circle cx="38" cy="48" r="4" fill="#2b2d42"/><circle cx="62" cy="48" r="4" fill="#2b2d42"/><path d="M42 62 Q50 68 58 62" stroke="#2b2d42" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 32 L36 18 L44 30 Z" fill="#ff5d8f"/><path d="M70 32 L64 18 L56 30 Z" fill="#ff5d8f"/></svg>
-      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#4cc9f0"/><circle cx="40" cy="45" r="4" fill="#2b2d42"/><circle cx="60" cy="45" r="4" fill="#2b2d42"/><path d="M38 60 Q50 70 62 60" stroke="#2b2d42" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 50 Q10 40 20 30 Q30 40 20 50" fill="#4cc9f0"/><path d="M80 50 Q90 40 80 30 Q70 40 80 50" fill="#4cc9f0"/></svg>
-      <svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="30" fill="#52b788"/><circle cx="40" cy="50" r="4" fill="#2b2d42"/><circle cx="60" cy="50" r="4" fill="#2b2d42"/><path d="M40 62 Q50 70 60 62" stroke="#2b2d42" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="22" rx="10" ry="14" fill="#52b788"/><circle cx="30" cy="30" r="6" fill="#52b788"/><circle cx="70" cy="30" r="6" fill="#52b788"/></svg>
+    <div class="hero-text">
+      <h1 data-i18n="home.hero">Learn, Play &amp; Color!</h1>
+      <p data-i18n="home.heroSub">Big bright cards, cute animals and happy colors — made for little learners.</p>
+      <div class="hero-btns">
+        <a class="btn" href="alphabet.html" data-i18n="home.heroCta1">▶ Start Learning Free</a>
+        <a class="btn white" href="alphabet.html" data-i18n="home.heroCta2">Browse the Letters</a>
+      </div>
+      <div class="hero-badges">
+        <span class="badge">✓ <span data-i18n="home.badge1">100% Free</span></span>
+        <span class="badge">✓ <span data-i18n="home.badge2">No Sign-up</span></span>
+        <span class="badge">✓ <span data-i18n="home.badge3">Ready to Print</span></span>
+      </div>
+    </div>
+    <div class="hero-mascot" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><path d="M60 12 L73 44 L107 46 L80 67 L89 101 L60 82 L31 101 L40 67 L13 46 L47 44 Z" fill="#ffd60a" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/><path d="M16 66 Q4 60 6 46" stroke="#ff9f1c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M104 66 Q116 60 114 46" stroke="#ff9f1c" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="48" cy="56" r="4.5" fill="#1f2937"/><circle cx="72" cy="56" r="4.5" fill="#1f2937"/><circle cx="38" cy="66" r="6" fill="#ff8fab" opacity=".7"/><circle cx="82" cy="66" r="6" fill="#ff8fab" opacity=".7"/><path d="M50 68 Q60 76 70 68" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+    </div>
+  </section>
+
+  <section class="week-card" aria-label="Letter of the week">
+    <div class="week-mascot" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><path d="M60 12 L73 44 L107 46 L80 67 L89 101 L60 82 L31 101 L40 67 L13 46 L47 44 Z" fill="#ffd60a" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/><path d="M16 66 Q4 60 6 46" stroke="#ff9f1c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M104 66 Q116 60 114 46" stroke="#ff9f1c" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="48" cy="56" r="4.5" fill="#1f2937"/><circle cx="72" cy="56" r="4.5" fill="#1f2937"/><circle cx="38" cy="66" r="6" fill="#ff8fab" opacity=".7"/><circle cx="82" cy="66" r="6" fill="#ff8fab" opacity=".7"/><path d="M50 68 Q60 76 70 68" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="week-body">
+      <h2 data-i18n="home.weekTitle">Letter of the Week</h2>
+      <div class="week-letter"><span class="week-big" id="week-letter">ش</span> <span id="week-name">شين</span></div>
+      <p class="week-song" id="week-song"></p>
+      <a class="btn" href="this-week.html" data-i18n="home.weekBtn">Start the Letter of the Week →</a>
     </div>
   </section>
 
@@ -80,20 +100,51 @@
       <div class="art"><svg viewBox="0 0 120 120"><circle cx="60" cy="58" r="44" fill="#ffd60a"/><text x="60" y="78" font-size="56" font-weight="bold" fill="#2b2d42" text-anchor="middle">?</text><circle cx="44" cy="42" r="5" fill="#2b2d42"/><circle cx="76" cy="42" r="5" fill="#2b2d42"/></svg></div>
       <h2 data-i18n="home.cardQuiz">Fun Quiz</h2><p data-i18n="home.cardQuizD">10 happy questions — win 3 stars!</p>
     </a>
+    <a class="card section-card" href="worksheets.html">
+      <div class="art"><svg viewBox="0 0 120 120"><rect x="26" y="14" width="68" height="92" rx="10" fill="#fff" stroke="#0f766e" stroke-width="4"/><path d="M40 36 H80 M40 52 H80 M40 68 H66" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/><path d="M78 78 L104 104" stroke="#ff9f1c" stroke-width="7" stroke-linecap="round"/><path d="M96 76 L108 88 L100 98 L88 86 Z" fill="#ff9f1c"/></svg></div>
+      <h2 data-i18n="home.cardWorksheets">Worksheets</h2><p data-i18n="home.cardWorksheetsD">Trace and color every letter — print for free!</p>
+    </a>
     <a class="card section-card" href="parents.html">
       <div class="art"><svg viewBox="0 0 120 120"><circle cx="42" cy="44" r="20" fill="#ff9f1c"/><circle cx="78" cy="44" r="20" fill="#4cc9f0"/><circle cx="60" cy="78" r="16" fill="#ff5d8f"/><circle cx="36" cy="42" r="3" fill="#2b2d42"/><circle cx="48" cy="42" r="3" fill="#2b2d42"/><circle cx="72" cy="42" r="3" fill="#2b2d42"/><circle cx="84" cy="42" r="3" fill="#2b2d42"/><circle cx="55" cy="76" r="2.5" fill="#2b2d42"/><circle cx="65" cy="76" r="2.5" fill="#2b2d42"/></svg></div>
       <h2 data-i18n="home.cardParents">For Parents</h2><p data-i18n="home.cardParentsD">How to learn together — safe and free.</p>
     </a>
+  <h2 class="section-head" data-i18n="home.howTitle">How to Use the Site?</h2>
+  <div class="how-grid">
+    <div class="info-card">
+      <div class="how-num">1</div>
+      <h2 data-i18n="home.how1t">1. Pick a letter</h2>
+      <p data-i18n="home.how1d">Open the Alphabet and tap any letter to see its page.</p>
+    </div>
+    <div class="info-card">
+      <div class="how-num">2</div>
+      <h2 data-i18n="home.how2t">2. Listen &amp; trace</h2>
+      <p data-i18n="home.how2d">Hear the letter and its words, then trace it with your finger.</p>
+    </div>
+    <div class="info-card">
+      <div class="how-num">3</div>
+      <h2 data-i18n="home.how3t">3. Print &amp; color</h2>
+      <p data-i18n="home.how3d">Print the tracing worksheet and color it with real crayons!</p>
+    </div>
+  </div>
+
+  <h2 class="section-head" data-i18n="home.faqTitle">Questions Parents Ask</h2>
+  <div class="faq-list">
+    <details class="faq"><summary data-i18n="home.faq1q">Is the site really free?</summary><p data-i18n="home.faq1a">Yes — every page, game and printable worksheet is 100% free, forever.</p></details>
+    <details class="faq"><summary data-i18n="home.faq2q">What age is it for?</summary><p data-i18n="home.faq2a">Children aged 3 to 7. Younger children can listen and color with a grown-up; older children can play the quiz and the matching game alone.</p></details>
+    <details class="faq"><summary data-i18n="home.faq3q">Do I need to sign up?</summary><p data-i18n="home.faq3a">No. There are no accounts, no passwords and no personal information collected — just open the site and play.</p></details>
+    <details class="faq"><summary data-i18n="home.faq4q">How do I print a worksheet?</summary><p data-i18n="home.faq4a">Open any letter page, tap “Print the Worksheet”, then press the print button. The sheet prints on one A4 page.</p></details>
+    <details class="faq"><summary data-i18n="home.faq5q">Is there real Arabic pronunciation?</summary><p data-i18n="home.faq5a">Yes! Every Arabic letter and word is spoken with a recorded Arabic voice, so it sounds right even on devices with no Arabic voice installed.</p></details>
+    <details class="faq"><summary data-i18n="home.faq6q">Does it work on a phone?</summary><p data-i18n="home.faq6a">Yes — the whole site works on phones and tablets. Children can trace letters with a finger right on the screen.</p></details>
   </div>
 </main>
 
 <footer class="site-footer">
   <strong>WintWorks Kids</strong>
   <nav class="foot-nav">
-    <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
+    <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="worksheets.html" data-i18n="nav.worksheets">Worksheets</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
   </nav>
   <p data-i18n="footer.tag">Made with love for little learners. Free forever. No ads, no tracking.</p>
 </footer>
-<script src="js/app.js?v=5"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>
