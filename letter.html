@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="title.letter">Learn the Letter — WintWorks Kids</title>
+<meta name="description" content="Learn one Arabic letter in depth: its forms, sounds, words and tracing. Tap to hear it!">
+<link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html"><span class="w1">Wint</span><span class="w2">Works</span> <span class="w3">Kids</span><small data-i18n="logo.tag">LEARN • PLAY • COLOR</small></a>
+    <div class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" data-lang-btn="en">English</button><button type="button" data-lang-btn="ar" class="active">العربية</button></div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" class="active" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="worksheets.html" data-i18n="nav.worksheets">Worksheets</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="alphabet.html" data-i18n="letter.back">← All Letters</a></p>
+
+  <section class="letter-hero">
+    <div class="letter-hero-letter" id="letter-big">ش</div>
+    <div>
+      <span class="week-badge" id="letter-week-badge" data-i18n="letter.weekBadge" hidden>⭐ Letter of the Week</span>
+      <h1 class="page-title" id="letter-title">ش — شين</h1>
+      <p class="page-sub" id="letter-word">ش — شمس ☀️</p>
+      <button class="speak-btn" id="letter-hear" data-i18n="btn.hear" data-speak="ش شمس" type="button">🔊 Hear it!</button>
+    </div>
+  </section>
+
+  <h2 class="section-head" id="forms" data-i18n="letter.formsTitle">Letter Forms</h2>
+  <div class="grid form-grid" id="forms-grid"></div>
+
+  <h2 class="section-head" id="harakat" data-i18n="letter.harakatTitle">Sounds &amp; Harakaat</h2>
+  <div class="harak-row" id="harakat-row"></div>
+  <div class="harak-row" id="madd-row"></div>
+  <div class="harak-row" id="tanween-row"></div>
+
+  <h2 class="section-head" id="words" data-i18n="letter.wordsTitle">Words that Start with the Letter</h2>
+  <div class="grid" id="words-grid"></div>
+
+  <h2 class="section-head" id="trace" data-i18n="letter.traceTitle">Trace the Letter</h2>
+  <p class="page-sub" data-i18n="letter.traceSub">Draw over the letter with your finger or mouse — cover it to win stars!</p>
+  <div class="trace-box">
+    <canvas id="trace-canvas" width="340" height="340"></canvas>
+    <div class="progress"><div id="trace-bar"></div></div>
+    <p class="trace-pct" id="trace-pct">0%</p>
+    <p class="trace-msg" id="trace-msg" data-i18n="letter.traceDone" hidden>🎉 Well done!</p>
+    <div class="trace-btns">
+      <button class="speak-btn" id="trace-clear" data-i18n="letter.traceClear" type="button">🧹 Clear</button>
+      <button class="speak-btn" id="trace-hear" data-i18n="letter.traceHear" type="button">🔊 Hear the Letter</button>
+    </div>
+  </div>
+
+  <div class="letter-actions">
+    <a class="btn" id="letter-worksheet" href="worksheet.html" data-i18n="letter.worksheetBtn">🖨️ Print the Worksheet</a>
+    <a class="btn pink" href="matching.html" data-i18n="letter.matchBtn">🎮 Play the Matching Game</a>
+  </div>
+
+  <nav class="letter-nav">
+    <a id="prev-letter" href="letter.html?i=0">←</a>
+    <a id="next-letter" href="letter.html?i=1">→</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <strong>WintWorks Kids</strong>
+  <nav class="foot-nav">
+    <a href="index.html" data-i18n="nav.home">Home</a><a href="colors.html" data-i18n="nav.colors">Colors</a><a href="numbers.html" data-i18n="nav.numbers">Numbers</a><a href="animals.html" data-i18n="nav.animals">Animals</a><a href="shapes.html" data-i18n="nav.shapes">Shapes</a><a href="alphabet.html" data-i18n="nav.alphabet">Alphabet</a><a href="coloring.html" data-i18n="nav.coloring">Coloring</a><a href="worksheets.html" data-i18n="nav.worksheets">Worksheets</a><a href="quiz.html" data-i18n="nav.quiz">Quiz</a><a href="parents.html" data-i18n="nav.parents">For Parents</a>
+  </nav>
+  <p data-i18n="footer.tag">Made with love for little learners. Free forever. No ads, no tracking.</p>
+</footer>
+<script src="js/app.js?v=7"></script>
+</body>
+</html>
