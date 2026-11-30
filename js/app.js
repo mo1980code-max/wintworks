@@ -1726,8 +1726,19 @@
     var step = Math.max(1, Math.floor(pts.length / 220));
     var samples = [];
     for (var i = 0; i < pts.length; i += step) samples.push(pts[i]);
+    /* Paint layer + mask: strokes are drawn on the paint canvas and
+       shown only where the filled letter is, so colour never spills
+       outside the letter. */
+    var paint = document.createElement("canvas");
+    paint.width = size; paint.height = size;
+    var pctx = paint.getContext("2d");
+    var tmp = document.createElement("canvas");
+    tmp.width = size; tmp.height = size;
+    var tctx = tmp.getContext("2d");
+    if (!pctx || !tctx) return;
     traceState = { ctx: ctx, size: size, samples: samples, covered: 0,
-                   done: false, drawing: false, last: null, entry: entry };
+                   done: false, drawing: false, last: null, entry: entry,
+                   mask: off, paint: paint, pctx: pctx, tmp: tmp, tctx: tctx };
     drawTraceGuide();
     updateTraceProgress();
   }
@@ -1750,6 +1761,19 @@
     ctx.fillStyle = "#ff9f1c";
     ctx.fill();
   }
+  /* Redraw the visible canvas: dashed guide first, then the paint
+     layer masked by the filled letter, so colour stays inside it. */
+  function redrawTrace() {
+    if (!traceState) return;
+    drawTraceGuide();
+    var st = traceState;
+    st.tctx.clearRect(0, 0, st.size, st.size);
+    st.tctx.drawImage(st.paint, 0, 0);
+    st.tctx.globalCompositeOperation = "destination-in";
+    st.tctx.drawImage(st.mask, 0, 0);
+    st.tctx.globalCompositeOperation = "source-over";
+    st.ctx.drawImage(st.tmp, 0, 0);
+  }
   function tracePos(ev) {
     var r = traceCanvas.getBoundingClientRect();
     var k = traceState.size / r.width;
@@ -1767,7 +1791,9 @@
   function traceStrokeTo(p) {
     var st = traceState;
     if (!st) return;
-    var ctx = st.ctx;
+    /* Paint on the hidden layer, not the visible canvas — the
+       redraw below shows it only inside the letter shape. */
+    var ctx = st.pctx;
     ctx.beginPath();
     ctx.strokeStyle = "#ff5d8f";
     ctx.lineWidth = 26;
@@ -1778,6 +1804,7 @@
     else ctx.moveTo(p.x, p.y);
     ctx.lineTo(p.x, p.y);
     ctx.stroke();
+    redrawTrace();
     /* Hit-test against the whole drawn segment (not just its end
        point), so fast strokes and the gaps between them still count,
        and 100% is reachable. Radius 26 matches the stroke width. */
@@ -1827,7 +1854,8 @@
     traceState.covered = 0;
     traceState.done = false;
     if (traceMsg) traceMsg.hidden = true;
-    drawTraceGuide();
+    traceState.pctx.clearRect(0, 0, traceState.size, traceState.size);
+    redrawTrace();
     updateTraceProgress();
   });
   if (traceHearBtn) traceHearBtn.addEventListener("click", function () {
@@ -2014,8 +2042,19 @@
     var step = Math.max(1, Math.floor(pts.length / 220));
     var samples = [];
     for (var i = 0; i < pts.length; i += step) samples.push(pts[i]);
+    /* Paint layer + mask: strokes are drawn on the paint canvas and
+       shown only where the filled letter is, so colour never spills
+       outside the letter. */
+    var paint = document.createElement("canvas");
+    paint.width = size; paint.height = size;
+    var pctx = paint.getContext("2d");
+    var tmp = document.createElement("canvas");
+    tmp.width = size; tmp.height = size;
+    var tctx = tmp.getContext("2d");
+    if (!pctx || !tctx) return;
     airState = { ctx: ctx, size: size, samples: samples, covered: 0,
-                 done: false, drawing: false, last: null, entry: entry };
+                 done: false, drawing: false, last: null, entry: entry,
+                 mask: off, paint: paint, pctx: pctx, tmp: tmp, tctx: tctx };
     airDrawGuide();
     airUpdateProgress();
   }
@@ -2038,6 +2077,19 @@
     ctx.fillStyle = "#ff9f1c";
     ctx.fill();
   }
+  /* Redraw the visible canvas: dashed guide first, then the paint
+     layer masked by the filled letter, so colour stays inside it. */
+  function airRedraw() {
+    if (!airState) return;
+    airDrawGuide();
+    var st = airState;
+    st.tctx.clearRect(0, 0, st.size, st.size);
+    st.tctx.drawImage(st.paint, 0, 0);
+    st.tctx.globalCompositeOperation = "destination-in";
+    st.tctx.drawImage(st.mask, 0, 0);
+    st.tctx.globalCompositeOperation = "source-over";
+    st.ctx.drawImage(st.tmp, 0, 0);
+  }
   function airPos(ev) {
     var r = airCanvas.getBoundingClientRect();
     var k = airState.size / r.width;
@@ -2046,7 +2098,9 @@
   function airStrokeTo(p) {
     var st = airState;
     if (!st) return;
-    var ctx = st.ctx;
+    /* Paint on the hidden layer, not the visible canvas — the
+       redraw below shows it only inside the letter shape. */
+    var ctx = st.pctx;
     ctx.beginPath();
     ctx.strokeStyle = "#ff5d8f";
     ctx.lineWidth = 26;
@@ -2057,6 +2111,7 @@
     else ctx.moveTo(p.x, p.y);
     ctx.lineTo(p.x, p.y);
     ctx.stroke();
+    airRedraw();
     /* Same segment hit-testing as the letter page, so fast strokes
        and the gaps between them still count, and 100% is reachable. */
     for (var i = 0; i < st.samples.length; i++) {
@@ -2108,7 +2163,8 @@
     airState.covered = 0;
     airState.done = false;
     if (airMsg) airMsg.hidden = true;
-    airDrawGuide();
+    airState.pctx.clearRect(0, 0, airState.size, airState.size);
+    airRedraw();
     airUpdateProgress();
   });
 
