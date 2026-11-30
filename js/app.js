@@ -130,6 +130,38 @@
     "letter.traceDone":  { en: "🎉 Well done! ★★★", ar: "🎉 أحسنت! ★★★" },
     "letter.worksheetBtn": { en: "🖨️ Print the Worksheet", ar: "🖨️ اطبع ورقة العمل" },
     "letter.matchBtn":     { en: "🎮 Play the Matching Game", ar: "🎮 العب لعبة المطابقة" },
+    "letter.airBtn":       { en: "✋ Trace in the Air", ar: "✋ تتبّع في الهواء" },
+
+    "title.airtrace": { en: "Air Trace — Draw in the Air! — WintWorks Kids",
+                        ar: "التتبّع في الهواء — ارسم في الهواء! — وينت ووركس للأطفال" },
+    "home.cardAir":  { en: "Air Trace", ar: "التتبّع في الهواء" },
+    "home.cardAirD": { en: "Draw letters in the air with your fingertip!", ar: "ارسم الحروف في الهواء بطرف إصبعك!" },
+    "air.title": { en: "✋ Air Trace", ar: "✋ التتبّع في الهواء" },
+    "air.sub":   { en: "Draw the letter in the air with your fingertip — or with your mouse or finger on the screen!",
+                    ar: "ارسم الحرف في الهواء بطرف إصبعك — أو بالفأرة أو بإصبعك على الشاشة!" },
+    "air.privacyTitle": { en: "🔒 Your camera stays private", ar: "🔒 كاميرتك تبقى خاصة" },
+    "air.privacy": { en: "The camera image stays on your device. Nothing is recorded or sent anywhere — only the position of your fingertip is used. You can stop the camera at any time.",
+                      ar: "صورة الكاميرا تبقى على جهازك. لا يُسجَّل شيء ولا يُرسَل أي شيء إلى أي مكان — نستخدم موضع طرف الإصبع فقط، ويمكنك إيقاف الكاميرا في أي وقت." },
+    "air.pick": { en: "Pick a letter:", ar: "اختر حرفاً:" },
+    "air.traceTitle": { en: "Draw in the Air", ar: "ارسم في الهواء" },
+    "air.traceSub":   { en: "Start the camera and draw with your fingertip in the air — or just use your mouse or finger here!",
+                        ar: "شغّل الكاميرا وارسم بطرف إصبعك في الهواء — أو استخدم الفأرة أو إصبعك هنا!" },
+    "air.startCam": { en: "📷 Start Camera", ar: "📷 شغّل الكاميرا" },
+    "air.stopCam":  { en: "⏹ Stop Camera", ar: "⏹ أوقف الكاميرا" },
+    "air.clear":    { en: "🧹 Clear", ar: "🧹 امسح" },
+    "air.statusReady":   { en: "Trace with your mouse or finger — or start the camera to draw in the air!",
+                           ar: "تتبّع بالفأرة أو بإصبعك — أو شغّل الكاميرا لترسم في الهواء!" },
+    "air.statusLoading": { en: "Loading hand-tracking…", ar: "جارٍ تحميل تتبّع اليد…" },
+    "air.statusCamOn":   { en: "Camera on! Move your fingertip in the air to draw.",
+                           ar: "الكاميرا تعمل! حرّك طرف إصبعك في الهواء لترسم." },
+    "air.statusCamOff":  { en: "Camera off. Trace with your mouse or finger.",
+                           ar: "الكاميرا متوقفة. تتبّع بالفأرة أو بإصبعك." },
+    "air.statusNoCam":   { en: "No camera found — you can still trace with your mouse or finger!",
+                           ar: "لا توجد كاميرا — يمكنك التتبّع بالفأرة أو بإصبعك!" },
+    "air.statusDenied":  { en: "Camera permission was denied — you can still trace with your mouse or finger!",
+                           ar: "تم رفض إذن الكاميرا — يمكنك التتبّع بالفأرة أو بإصبعك!" },
+    "air.statusLoadFail": { en: "Hand-tracking could not load — you can still trace with your mouse or finger!",
+                           ar: "تعذّر تحميل تتبّع اليد — يمكنك التتبّع بالفأرة أو بإصبعك!" },
 
     "ws.title": { en: "📄 Tracing Worksheets!", ar: "📄 أوراق عمل التتبّع!" },
     "ws.sub":   { en: "Print any letter, trace it, and color it — all free!",
@@ -921,6 +953,7 @@
     renderMatchLang();
     renderWeekCard();
     renderLetterPage();
+    renderAirPage();
     renderWorksheetPage();
     renderThisWeekPage();
   }
@@ -1554,6 +1587,7 @@
   var ltTanween = document.getElementById("tanween-row");
   var ltWords = document.getElementById("words-grid");
   var ltWs = document.getElementById("letter-worksheet");
+  var ltAir = document.getElementById("letter-air");
   var ltPrev = document.getElementById("prev-letter");
   var ltNext = document.getElementById("next-letter");
   function renderHarakRow(box, label, items) {
@@ -1629,6 +1663,7 @@
       });
     }
     if (ltWs) ltWs.href = "worksheet.html?l=" + encodeURIComponent(e.letter);
+    if (ltAir) ltAir.href = "air-trace.html?i=" + idx;
     if (ltPrev) {
       var p = (idx + LETTERS_AR.length - 1) % LETTERS_AR.length;
       ltPrev.href = "letter.html?i=" + p;
@@ -1913,6 +1948,315 @@
         plan.appendChild(c);
       });
     }
+  }
+
+  /* ---- Air trace (air-trace.html) ----
+     Draw the letter in the air with a fingertip (front camera +
+     on-device hand tracking), or with mouse / finger / pen right on
+     the canvas — all three feed the same hit-testing as the letter
+     page, so covering the letter reaches 100% and wins the stars.
+     The hand-tracking library loads ONLY when the user taps
+     "Start Camera"; if it fails, mouse/finger tracing keeps working. */
+  var airVideo = document.getElementById("air-video");
+  var airCanvas = document.getElementById("air-canvas");
+  var airBig = document.getElementById("air-big");
+  var airTitle = document.getElementById("air-title");
+  var airWord = document.getElementById("air-word");
+  var airHear = document.getElementById("air-hear");
+  var airBar = document.getElementById("air-bar");
+  var airPct = document.getElementById("air-pct");
+  var airMsg = document.getElementById("air-msg");
+  var airStatus = document.getElementById("air-status");
+  var airStartBtn = document.getElementById("air-start");
+  var airStopBtn = document.getElementById("air-stop");
+  var airClearBtn = document.getElementById("air-clear");
+  var airPicker = document.getElementById("air-picker");
+  var airPrev = document.getElementById("air-prev");
+  var airNext = document.getElementById("air-next");
+  var airState = null;
+  var airStream = null;
+  var airLandmarker = null;
+  var airLandmarkerPromise = null;
+  var airRaf = 0;
+  var airLastHandMs = 0;
+  var airCamOn = false;
+
+  function airSetStatus(key) {
+    if (airStatus) airStatus.textContent = tr(key);
+  }
+  function airInit(entry) {
+    if (!airCanvas || !airCanvas.getContext) return;
+    var size = 340;
+    var dpr = window.devicePixelRatio || 1;
+    airCanvas.width = size * dpr;
+    airCanvas.height = size * dpr;
+    var ctx = airCanvas.getContext("2d");
+    if (!ctx) return; /* canvas unsupported: page still works */
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    /* Sample points where the filled letter actually is
+       (same method as the letter page's initTrace). */
+    var off = document.createElement("canvas");
+    off.width = size;
+    off.height = size;
+    var octx = off.getContext("2d");
+    if (!octx) return;
+    octx.font = "900 240px 'Segoe UI', Tahoma, sans-serif";
+    octx.textAlign = "center";
+    octx.textBaseline = "middle";
+    octx.fillText(entry.letter, size / 2, size / 2 + 10);
+    var img = octx.getImageData(0, 0, size, size).data;
+    var pts = [];
+    for (var y = 0; y < size; y += 6) {
+      for (var x = 0; x < size; x += 6) {
+        if (img[(y * size + x) * 4 + 3] > 0) pts.push({ x: x, y: y, hit: false });
+      }
+    }
+    var step = Math.max(1, Math.floor(pts.length / 220));
+    var samples = [];
+    for (var i = 0; i < pts.length; i += step) samples.push(pts[i]);
+    airState = { ctx: ctx, size: size, samples: samples, covered: 0,
+                 done: false, drawing: false, last: null, entry: entry };
+    airDrawGuide();
+    airUpdateProgress();
+  }
+  function airDrawGuide() {
+    if (!airState) return;
+    var ctx = airState.ctx, size = airState.size;
+    ctx.clearRect(0, 0, size, size);
+    ctx.save();
+    ctx.font = "900 240px 'Segoe UI', Tahoma, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.setLineDash([10, 8]);
+    ctx.strokeStyle = "#0f766e";
+    ctx.lineWidth = 3;
+    ctx.strokeText(airState.entry.letter, size / 2, size / 2 + 10);
+    ctx.restore();
+    /* Orange start dot: Arabic letters start at the top right. */
+    ctx.beginPath();
+    ctx.arc(size * 0.78, size * 0.22, 10, 0, Math.PI * 2);
+    ctx.fillStyle = "#ff9f1c";
+    ctx.fill();
+  }
+  function airPos(ev) {
+    var r = airCanvas.getBoundingClientRect();
+    var k = airState.size / r.width;
+    return { x: (ev.clientX - r.left) * k, y: (ev.clientY - r.top) * k };
+  }
+  function airStrokeTo(p) {
+    var st = airState;
+    if (!st) return;
+    var ctx = st.ctx;
+    ctx.beginPath();
+    ctx.strokeStyle = "#ff5d8f";
+    ctx.lineWidth = 26;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    var ax = st.last ? st.last.x : p.x, ay = st.last ? st.last.y : p.y;
+    if (st.last) ctx.moveTo(st.last.x, st.last.y);
+    else ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    /* Same segment hit-testing as the letter page, so fast strokes
+       and the gaps between them still count, and 100% is reachable. */
+    for (var i = 0; i < st.samples.length; i++) {
+      var s = st.samples[i];
+      if (s.hit) continue;
+      if (segDist(s.x, s.y, ax, ay, p.x, p.y) <= 26) { s.hit = true; st.covered++; }
+    }
+    st.last = p;
+    airUpdateProgress();
+  }
+  function airUpdateProgress() {
+    if (!airState) return;
+    var total = airState.samples.length || 1;
+    var pct = Math.min(100, Math.round(airState.covered / total * 100));
+    if (airBar) airBar.style.width = pct + "%";
+    if (airPct) airPct.textContent = pct + "%";
+    if (pct >= 60 && !airState.done) {
+      airState.done = true;
+      if (airMsg) airMsg.hidden = false;
+      speak("أحسنت!");
+    }
+  }
+  /* Mouse, finger and pen all draw on the canvas through pointer
+     events — the mouse is a first-class way to trace here, not only
+     a fallback for a missing camera. */
+  if (airCanvas) {
+    airCanvas.addEventListener("pointerdown", function (ev) {
+      if (!airState) return;
+      ev.preventDefault();
+      try { airCanvas.setPointerCapture(ev.pointerId); } catch (e) {}
+      airState.drawing = true;
+      airState.last = null;
+      airStrokeTo(airPos(ev));
+    });
+    airCanvas.addEventListener("pointermove", function (ev) {
+      if (!airState || !airState.drawing) return;
+      ev.preventDefault();
+      airStrokeTo(airPos(ev));
+    });
+    var airEnd = function () {
+      if (airState) { airState.drawing = false; airState.last = null; }
+    };
+    airCanvas.addEventListener("pointerup", airEnd);
+    airCanvas.addEventListener("pointercancel", airEnd);
+  }
+  if (airClearBtn) airClearBtn.addEventListener("click", function () {
+    if (!airState) return;
+    airState.samples.forEach(function (s) { s.hit = false; });
+    airState.covered = 0;
+    airState.done = false;
+    if (airMsg) airMsg.hidden = true;
+    airDrawGuide();
+    airUpdateProgress();
+  });
+
+  /* ---- Camera + hand tracking (lazy: only after "Start Camera") ---- */
+  var AIR_VISION_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+  var AIR_WASM_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";
+  var AIR_MODEL_URL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+  function airEnsureLandmarker() {
+    if (airLandmarker) return Promise.resolve(airLandmarker);
+    if (airLandmarkerPromise) return airLandmarkerPromise;
+    airLandmarkerPromise = import(AIR_VISION_URL).then(function (mod) {
+      return mod.FilesetResolver.forVisionTasks(AIR_WASM_URL).then(function (vision) {
+        return mod.HandLandmarker.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: AIR_MODEL_URL, delegate: "GPU" },
+          runningMode: "VIDEO",
+          numHands: 1
+        });
+      });
+    }).then(function (lm) {
+      airLandmarker = lm;
+      return lm;
+    }).catch(function (err) {
+      airLandmarkerPromise = null;
+      throw err;
+    });
+    return airLandmarkerPromise;
+  }
+  function airLoop() {
+    if (!airCamOn || !airStream || !airLandmarker || !airVideo) return;
+    if (airVideo.readyState >= 2 && airState) {
+      var now = performance.now();
+      var results = null;
+      try { results = airLandmarker.detectForVideo(airVideo, now); } catch (e) { results = null; }
+      if (results && results.landmarks && results.landmarks.length) {
+        var tip = results.landmarks[0][8]; /* index fingertip */
+        if (tip) {
+          /* The video is mirrored (CSS scaleX(-1)) so the trail moves
+             the same way as the hand; a long gap means a new stroke. */
+          if (now - airLastHandMs > 250) airState.last = null;
+          airStrokeTo({ x: (1 - tip.x) * airState.size, y: tip.y * airState.size });
+          airLastHandMs = now;
+        }
+      }
+    }
+    airRaf = requestAnimationFrame(airLoop);
+  }
+  function airStartCamera() {
+    if (airCamOn) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      airSetStatus("air.statusNoCam");
+      return;
+    }
+    airSetStatus("air.statusLoading");
+    if (airStartBtn) airStartBtn.disabled = true;
+    airEnsureLandmarker().then(function () {
+      return navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+        audio: false
+      });
+    }).then(function (stream) {
+      airStream = stream;
+      airVideo.srcObject = stream;
+      return airVideo.play();
+    }).then(function () {
+      airCamOn = true;
+      airLastHandMs = 0;
+      if (airVideo) airVideo.classList.add("on");
+      if (airStopBtn) airStopBtn.disabled = false;
+      airSetStatus("air.statusCamOn");
+      airRaf = requestAnimationFrame(airLoop);
+    }).catch(function (err) {
+      if (airStartBtn) airStartBtn.disabled = false;
+      if (!err) { airSetStatus("air.statusLoadFail"); return; }
+      if (err.name === "NotAllowedError" || err.name === "SecurityError") airSetStatus("air.statusDenied");
+      else if (err.name === "NotFoundError" || err.name === "OverconstrainedError") airSetStatus("air.statusNoCam");
+      else airSetStatus("air.statusLoadFail");
+    });
+  }
+  function airStopCamera() {
+    airCamOn = false;
+    if (airRaf) { try { cancelAnimationFrame(airRaf); } catch (e) {} airRaf = 0; }
+    if (airStream) {
+      airStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      airStream = null;
+    }
+    if (airVideo) { airVideo.srcObject = null; airVideo.classList.remove("on"); }
+    if (airStartBtn) airStartBtn.disabled = false;
+    if (airStopBtn) airStopBtn.disabled = true;
+    airSetStatus("air.statusCamOff");
+  }
+  if (airStartBtn) airStartBtn.addEventListener("click", airStartCamera);
+  if (airStopBtn) airStopBtn.addEventListener("click", airStopCamera);
+
+  function renderAirPicker() {
+    if (!airPicker) return;
+    var cur = currentLetterEntry();
+    airPicker.innerHTML = "";
+    LETTERS_AR.forEach(function (e, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "air-pick" + (i === cur.index ? " active" : "");
+      b.textContent = e.letter;
+      b.setAttribute("aria-label", e.letter + " " + e.name[lang]);
+      b.addEventListener("click", function () { airGoTo(i); });
+      airPicker.appendChild(b);
+    });
+  }
+  function airGoTo(i) {
+    var e = LETTERS_AR[i];
+    if (!e) return;
+    try { history.replaceState(null, "", "air-trace.html?i=" + i); } catch (err) { /* history unavailable */ }
+    if (airMsg) airMsg.hidden = true;
+    renderAirPage();
+  }
+  function renderAirPage() {
+    if (!airCanvas) return;
+    var cur = currentLetterEntry();
+    var e = cur.entry, idx = cur.index;
+    document.title = e.letter + " " + e.name[lang] + " — WintWorks Kids";
+    if (airBig) { airBig.textContent = e.letter; airBig.style.color = e.color; }
+    if (airTitle) airTitle.textContent = e.letter + " — " + e.name[lang];
+    if (airWord) airWord.textContent = e.letter + " " + e.words[0].ar + " " + e.words[0].emoji;
+    if (airHear) airHear.setAttribute("data-speak", e.letter + " " + e.words[0].ar);
+    if (airPrev) {
+      var p = (idx + LETTERS_AR.length - 1) % LETTERS_AR.length;
+      airPrev.href = "air-trace.html?i=" + p;
+      airPrev.textContent = "← " + LETTERS_AR[p].letter + " " + LETTERS_AR[p].name[lang];
+    }
+    if (airNext) {
+      var n = (idx + 1) % LETTERS_AR.length;
+      airNext.href = "air-trace.html?i=" + n;
+      airNext.textContent = LETTERS_AR[n].letter + " " + LETTERS_AR[n].name[lang] + " →";
+    }
+    renderAirPicker();
+    airInit(e);
+    if (!airCamOn) airSetStatus("air.statusReady");
+  }
+  /* Test hook (local smoke test only): drives the fingertip feed and
+     reads coverage without a camera. Harmless on the live site. */
+  if (airCanvas) {
+    window.wwkAirTest = {
+      feedTip: function (x, y) { if (airState) airStrokeTo({ x: x, y: y }); },
+      coverage: function () {
+        return airState ? Math.min(100, Math.round(airState.covered / (airState.samples.length || 1) * 100)) : 0;
+      },
+      done: function () { return !!(airState && airState.done); },
+      samples: function () { return airState ? airState.samples.length : 0; }
+    };
   }
 
   /* ---- Initial render in the stored (or default Arabic) language ---- */
