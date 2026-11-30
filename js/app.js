@@ -3,12 +3,14 @@
   "use strict";
 
   /* ---- Language: English / Arabic ---- */
+  /* Arabic-first: first-time visitors (no stored choice) see Arabic.
+     A stored choice always wins. */
   var LANG_KEY = "wwk-lang";
-  var lang = "en";
+  var lang = "ar";
   try {
     var stored = window.localStorage && window.localStorage.getItem(LANG_KEY);
     if (stored === "ar" || stored === "en") lang = stored;
-  } catch (e) { /* storage unavailable: stay on English */ }
+  } catch (e) { /* storage unavailable: stay on Arabic */ }
 
   var I18N = {
     "nav.home":     { en: "Home", ar: "الرئيسية" },
@@ -60,6 +62,107 @@
     "home.cardParentsD": { en: "How to learn together — safe and free.", ar: "كيف نتعلم معاً — بأمان ومجاناً." },
     "home.cardMatching":  { en: "Letter Match", ar: "مطابقة الحروف" },
     "home.cardMatchingD": { en: "Match each letter to its word — a fun game!", ar: "طابق كل حرف مع كلمته — لعبة ممتعة!" },
+    "home.cardWorksheets":  { en: "Worksheets", ar: "أوراق العمل" },
+    "home.cardWorksheetsD": { en: "Trace and color every letter — print for free!", ar: "تتبّع ولوّن كل حرف — اطبع مجاناً!" },
+
+    "nav.worksheets": { en: "Worksheets", ar: "أوراق العمل" },
+    "title.letter":     { en: "Learn the Letter — WintWorks Kids", ar: "تعلّم الحرف — وينت ووركس للأطفال" },
+    "title.worksheet":  { en: "Tracing Worksheet — WintWorks Kids", ar: "ورقة عمل التتبّع — وينت ووركس للأطفال" },
+    "title.worksheets": { en: "Tracing Worksheets — WintWorks Kids", ar: "أوراق عمل التتبّع — وينت ووركس للأطفال" },
+    "title.thisweek":   { en: "Letter of the Week — WintWorks Kids", ar: "حرف الأسبوع — وينت ووركس للأطفال" },
+
+    "home.heroCta1": { en: "▶ Start Learning Free", ar: "▶ ابدأ التعلم مجاناً" },
+    "home.heroCta2": { en: "Browse the Letters", ar: "تصفح الحروف" },
+    "home.badge1": { en: "100% Free", ar: "مجاني بالكامل" },
+    "home.badge2": { en: "No Sign-up", ar: "بلا تسجيل" },
+    "home.badge3": { en: "Ready to Print", ar: "جاهز للطباعة" },
+    "home.weekTitle": { en: "Letter of the Week", ar: "حرف الأسبوع" },
+    "home.weekBtn":   { en: "Start the Letter of the Week →", ar: "← ابدأ حرف الأسبوع" },
+    "home.howTitle": { en: "How to Use the Site?", ar: "كيف تستخدم الموقع؟" },
+    "home.how1t": { en: "1. Pick a letter", ar: "1. اختر حرفاً" },
+    "home.how1d": { en: "Open the Alphabet and tap any letter to see its page.",
+                     ar: "افتح صفحة الحروف واضغط على أي حرف لترى صفحته." },
+    "home.how2t": { en: "2. Listen & trace", ar: "2. اسمع وتتبّع" },
+    "home.how2d": { en: "Hear the letter and its words, then trace it with your finger.",
+                     ar: "اسمع الحرف وكلماته، ثم تتبّعه بإصبعك على الشاشة." },
+    "home.how3t": { en: "3. Print & color", ar: "3. اطبع ولوّن" },
+    "home.how3d": { en: "Print the tracing worksheet and color it with real crayons!",
+                     ar: "اطبع ورقة عمل التتبّع ولوّنها بألوان شمعية حقيقية!" },
+    "home.faqTitle": { en: "Questions Parents Ask", ar: "أسئلة شائعة" },
+    "home.faq1q": { en: "Is the site really free?", ar: "هل الموقع مجاني فعلاً؟" },
+    "home.faq1a": { en: "Yes — every page, game and printable worksheet is 100% free, forever.",
+                     ar: "نعم — كل صفحة ولعبة وورقة عمل قابلة للطباعة مجانية 100%، للأبد." },
+    "home.faq2q": { en: "What age is it for?", ar: "لأي عمر يناسب الموقع؟" },
+    "home.faq2a": { en: "Children aged 3 to 7. Younger children can listen and color with a grown-up; older children can play the quiz and the matching game alone.",
+                     ar: "للأطفال من عمر 3 إلى 7 سنوات. يستطيع الصغار الاستماع والتلوين مع شخص كبير، بينما يلعب الأكبر الاختبار ولعبة المطابقة بمفردهم." },
+    "home.faq3q": { en: "Do I need to sign up?", ar: "هل أحتاج إلى تسجيل؟" },
+    "home.faq3a": { en: "No. There are no accounts, no passwords and no personal information collected — just open the site and play.",
+                     ar: "لا. لا توجد حسابات ولا كلمات مرور ولا نجمع أي معلومات شخصية — فقط افتح الموقع والعب." },
+    "home.faq4q": { en: "How do I print a worksheet?", ar: "كيف أطبع أوراق العمل؟" },
+    "home.faq4a": { en: "Open any letter page, tap “Print the Worksheet”, then press the print button. The sheet prints on one A4 page.",
+                     ar: "افتح صفحة أي حرف، واضغط «اطبع ورقة العمل»، ثم اضغط زر الطباعة. تُطبع الورقة على صفحة A4 واحدة." },
+    "home.faq5q": { en: "Is there real Arabic pronunciation?", ar: "هل يوجد نطق عربي حقيقي؟" },
+    "home.faq5a": { en: "Yes! Every Arabic letter and word is spoken with a recorded Arabic voice, so it sounds right even on devices with no Arabic voice installed.",
+                     ar: "نعم! كل حرف وكلمة عربية يُنطق بصوت عربي مسجّل، فيبدو صحيحاً حتى على الأجهزة التي لا يوجد فيها صوت عربي." },
+    "home.faq6q": { en: "Does it work on a phone?", ar: "هل يعمل على الهاتف؟" },
+    "home.faq6a": { en: "Yes — the whole site works on phones and tablets. Children can trace letters with a finger right on the screen.",
+                     ar: "نعم — الموقع كله يعمل على الهواتف والأجهزة اللوحية، ويمكن للأطفال تتبّع الحروف بإصبعهم على الشاشة مباشرة." },
+
+    "alphabet.learnLetter": { en: "Learn this letter →", ar: "← تعلّم الحرف" },
+
+    "letter.back":       { en: "← All Letters", ar: "← كل الحروف" },
+    "letter.weekBadge":  { en: "⭐ Letter of the Week", ar: "⭐ حرف الأسبوع" },
+    "letter.formsTitle": { en: "Letter Forms", ar: "أشكال الحرف" },
+    "form.isolated": { en: "Alone", ar: "منفصل" },
+    "form.initial":  { en: "At the start", ar: "في أول الكلمة" },
+    "form.medial":   { en: "In the middle", ar: "في وسط الكلمة" },
+    "form.final":    { en: "At the end", ar: "في آخر الكلمة" },
+    "letter.harakatTitle": { en: "Sounds & Harakaat", ar: "الحركات" },
+    "letter.harakRow":   { en: "With harakaat:", ar: "بالحركات:" },
+    "letter.maddRow":    { en: "With madd:", ar: "مع المدود:" },
+    "letter.tanweenRow": { en: "With tanween:", ar: "بالتنوين:" },
+    "letter.wordsTitle": { en: "Words that Start with the Letter", ar: "كلمات تبدأ بالحرف" },
+    "letter.traceTitle": { en: "Trace the Letter", ar: "تتبّع الحرف" },
+    "letter.traceSub":   { en: "Draw over the letter with your finger or mouse — cover it to win stars!",
+                           ar: "ارسم فوق الحرف بإصبعك أو بالفأرة — غطِّه لتربح النجوم!" },
+    "letter.traceClear": { en: "🧹 Clear", ar: "🧹 امسح" },
+    "letter.traceHear":  { en: "🔊 Hear the Letter", ar: "🔊 اسمع الحرف" },
+    "letter.traceDone":  { en: "🎉 Well done!", ar: "🎉 أحسنت!" },
+    "letter.worksheetBtn": { en: "🖨️ Print the Worksheet", ar: "🖨️ اطبع ورقة العمل" },
+    "letter.matchBtn":     { en: "🎮 Play the Matching Game", ar: "🎮 العب لعبة المطابقة" },
+
+    "ws.title": { en: "📄 Tracing Worksheets!", ar: "📄 أوراق عمل التتبّع!" },
+    "ws.sub":   { en: "Print any letter, trace it, and color it — all free!",
+                   ar: "اطبع أي حرف وتتبّعه ولوّنه — كلها مجانية!" },
+    "ws.cardCta": { en: "Print the sheet →", ar: "← اطبع الورقة" },
+    "ws.sheetTitle":  { en: "Tracing Worksheet", ar: "ورقة عمل التتبّع" },
+    "ws.starsNote":   { en: "Color a star for every row you finish!", ar: "لوّن نجمة لكل سطر تكمله!" },
+    "ws.findTitle":   { en: "Find the letter and color it!", ar: "ابحث عن الحرف ولوّنه!" },
+    "ws.colorWord":   { en: "Color the picture and the word!", ar: "لوّن الصورة والكلمة!" },
+    "ws.nameLine":    { en: "My name:", ar: "اسمي:" },
+    "ws.printBtn":    { en: "🖨️ Print the Sheet", ar: "🖨️ اطبع الورقة" },
+    "ws.backLetter":  { en: "← Back to the Letter", ar: "← عودة إلى الحرف" },
+    "ws.backAll":     { en: "← All Worksheets", ar: "← كل أوراق العمل" },
+
+    "week.title":     { en: "Letter of the Week", ar: "حرف الأسبوع" },
+    "week.planTitle": { en: "Your 5-Day Plan", ar: "خطتك في 5 أيام" },
+    "week.day":       { en: "Day {n}", ar: "اليوم {n}" },
+    "week.go":        { en: "Start →", ar: "← ابدأ" },
+    "week.day1t": { en: "Meet the letter", ar: "تعرّف على الحرف" },
+    "week.day1d": { en: "Hear the letter and its word, and say it out loud together!",
+                     ar: "اسمع الحرف وكلمته وقُلها بصوت عالٍ معاً!" },
+    "week.day2t": { en: "Letter forms", ar: "أشكال الحرف" },
+    "week.day2d": { en: "See how the letter looks at the start, in the middle and at the end of a word.",
+                     ar: "شاهد كيف يبدو الحرف في أول الكلمة ووسطها وآخرها." },
+    "week.day3t": { en: "Harakaat", ar: "الحركات" },
+    "week.day3d": { en: "Tap the letter with َ ِ ُ and hear how its sound changes!",
+                     ar: "اضغط على الحرف بالحركات واسمع كيف يتغير صوته!" },
+    "week.day4t": { en: "Words", ar: "الكلمات" },
+    "week.day4d": { en: "Learn 6 words that start with the letter — with pictures!",
+                     ar: "تعلّم 6 كلمات تبدأ بالحرف — مع الصور!" },
+    "week.day5t": { en: "Review & play", ar: "مراجعة ولعب" },
+    "week.day5d": { en: "Play the matching game and win 3 stars!",
+                     ar: "العب لعبة المطابقة واربح 3 نجوم!" },
 
     "colors.title":  { en: "🌈 Learn Colors!", ar: "🌈 تعلّم الألوان!" },
     "colors.sub":    { en: "Tap a card to hear the color. Can you find something this color at home?",
@@ -114,6 +217,12 @@
     "match.finish":   { en: "You matched {s} out of {t}!", ar: "طابقت {s} من {t}!" },
     "match.endNote":  { en: "Ask a grown-up to play with you and try again!",
                         ar: "اطلب من شخص كبير أن يلعب معك وحاول مرة أخرى!" },
+    "match.endNotePerfect": { en: "🌟 Amazing! A perfect score — you're a letter superstar!",
+                        ar: "🌟 مذهل! علامة كاملة — أنت نجم الحروف!" },
+    "match.endNoteGreat":   { en: "🎉 Great job! You matched almost all the letters!",
+                        ar: "🎉 أحسنت! طابقت معظم الحروف!" },
+    "match.endNoteGood":    { en: "👍 Good try! Practice makes perfect — play again!",
+                        ar: "👍 محاولة جيدة! التدريب يصنع الإتقان — العب مجدداً!" },
     "match.again":    { en: "🔄 Play Again", ar: "🔄 العب مجدداً" },
 
     "parents.title": { en: "👨‍👩‍👧 For Parents", ar: "👨‍👩‍👧 للأهل" },
@@ -378,6 +487,10 @@
     renderCotd();
     renderQuiz();
     renderMatchLang();
+    renderWeekCard();
+    renderLetterPage();
+    renderWorksheetPage();
+    renderThisWeekPage();
   }
 
   /* ---- Language toggle ---- */
@@ -387,8 +500,11 @@
     applyLang(lb.getAttribute("data-lang-btn"));
   });
 
-  /* ---- Card tap: bounce + speak ---- */
+  /* ---- Card tap: bounce + speak ----
+     A tap on a link inside a card (e.g. "Learn this letter") must
+     navigate cleanly without also speaking the card. */
   document.addEventListener("click", function (ev) {
+    if (ev.target.closest && ev.target.closest("a[href]")) return;
     var card = ev.target.closest ? ev.target.closest(".card[data-say]") : null;
     if (!card) return;
     card.classList.remove("bounce");
@@ -507,6 +623,246 @@
   { letter: "و", word: "وردة", phrase: "و وردة" },
   { letter: "ي", word: "يد", phrase: "ي يد" },
   ];
+
+  /* ---- Arabic Letters: depth data ----
+     28 letters. The first word of each letter is the same one as in
+     MATCH_AR (and alphabet.html), so its recorded audio clip keeps
+     working. The other 5 words are simple, age-appropriate nouns
+     written originally for this site. "name" and "song" are bilingual. */
+  var LETTERS_AR = [
+  { letter: "أ", name: { ar: "ألف", en: "Alef" }, color: "#ef476f",
+    song: { ar: "أ أسد، يزأر في الغابة!", en: "A is for Lion, roaring in the jungle!" },
+    words: [
+      { ar: "أسد", en: "Lion", emoji: "🦁" }, { ar: "أرنب", en: "Rabbit", emoji: "🐇" },
+      { ar: "أناناس", en: "Pineapple", emoji: "🍍" }, { ar: "أذن", en: "Ear", emoji: "👂" },
+      { ar: "أم", en: "Mother", emoji: "👩" }, { ar: "أرز", en: "Rice", emoji: "🍚" } ] },
+  { letter: "ب", name: { ar: "باء", en: "Baa" }, color: "#ff9f1c",
+    song: { ar: "ب بطة، تسبح في الماء!", en: "B is for Duck, swimming in the water!" },
+    words: [
+      { ar: "بطة", en: "Duck", emoji: "🦆" }, { ar: "بيت", en: "House", emoji: "🏠" },
+      { ar: "باب", en: "Door", emoji: "🚪" }, { ar: "بحر", en: "Sea", emoji: "🌊" },
+      { ar: "برتقالة", en: "Orange", emoji: "🍊" }, { ar: "بقرة", en: "Cow", emoji: "🐄" } ] },
+  { letter: "ت", name: { ar: "تاء", en: "Taa" }, color: "#ffd60a",
+    song: { ar: "ت تفاحة، حمراء ولذيذة!", en: "T is for Apple, red and yummy!" },
+    words: [
+      { ar: "تفاحة", en: "Apple", emoji: "🍎" }, { ar: "تمر", en: "Dates", emoji: "🌴" },
+      { ar: "تلفاز", en: "TV", emoji: "📺" }, { ar: "تاج", en: "Crown", emoji: "👑" },
+      { ar: "تمساح", en: "Crocodile", emoji: "🐊" }, { ar: "توت", en: "Berries", emoji: "🫐" } ] },
+  { letter: "ث", name: { ar: "ثاء", en: "Thaa" }, color: "#52b788",
+    song: { ar: "ث ثعلب، ذكي وسريع!", en: "Th is for Fox, clever and quick!" },
+    words: [
+      { ar: "ثعلب", en: "Fox", emoji: "🦊" }, { ar: "ثوب", en: "Dress", emoji: "👗" },
+      { ar: "ثلج", en: "Snow", emoji: "❄️" }, { ar: "ثمرة", en: "Fruit", emoji: "🍓" },
+      { ar: "ثوم", en: "Garlic", emoji: "🧄" }, { ar: "ثعبان", en: "Snake", emoji: "🐍" } ] },
+  { letter: "ج", name: { ar: "جيم", en: "Jeem" }, color: "#4cc9f0",
+    song: { ar: "ج جمل، يسير في الصحراء!", en: "J is for Camel, walking in the desert!" },
+    words: [
+      { ar: "جمل", en: "Camel", emoji: "🐪" }, { ar: "جبل", en: "Mountain", emoji: "⛰️" },
+      { ar: "جرس", en: "Bell", emoji: "🔔" }, { ar: "جبن", en: "Cheese", emoji: "🧀" },
+      { ar: "جزرة", en: "Carrot", emoji: "🥕" }, { ar: "جرة", en: "Jar", emoji: "🏺" } ] },
+  { letter: "ح", name: { ar: "حاء", en: "Hah" }, color: "#7b2fbe",
+    song: { ar: "ح حصان، يجري بسرعة!", en: "H is for Horse, running fast!" },
+    words: [
+      { ar: "حصان", en: "Horse", emoji: "🐴" }, { ar: "حليب", en: "Milk", emoji: "🥛" },
+      { ar: "حديقة", en: "Garden", emoji: "🌳" }, { ar: "حوت", en: "Whale", emoji: "🐋" },
+      { ar: "حقيبة", en: "Bag", emoji: "🎒" }, { ar: "حذاء", en: "Shoe", emoji: "👟" } ] },
+  { letter: "خ", name: { ar: "خاء", en: "Khah" }, color: "#ff5d8f",
+    song: { ar: "خ خروف، صوفه أبيض ناعم!", en: "Kh is for Sheep, with soft white wool!" },
+    words: [
+      { ar: "خروف", en: "Sheep", emoji: "🐑" }, { ar: "خبز", en: "Bread", emoji: "🍞" },
+      { ar: "خيمة", en: "Tent", emoji: "⛺" }, { ar: "خيار", en: "Cucumber", emoji: "🥒" },
+      { ar: "خاتم", en: "Ring", emoji: "💍" }, { ar: "خشب", en: "Wood", emoji: "🪵" } ] },
+  { letter: "د", name: { ar: "دال", en: "Daal" }, color: "#06d6a0",
+    song: { ar: "د دب، يحب العسل!", en: "D is for Bear, who loves honey!" },
+    words: [
+      { ar: "دب", en: "Bear", emoji: "🐻" }, { ar: "دجاجة", en: "Hen", emoji: "🐔" },
+      { ar: "دفتر", en: "Notebook", emoji: "📓" }, { ar: "دلفين", en: "Dolphin", emoji: "🐬" },
+      { ar: "دلو", en: "Bucket", emoji: "🪣" }, { ar: "دودة", en: "Worm", emoji: "🐛" } ] },
+  { letter: "ذ", name: { ar: "ذال", en: "Dhaal" }, color: "#ef476f",
+    song: { ar: "ذ ذئب، يعوي في الليل!", en: "Dh is for Wolf, howling at night!" },
+    words: [
+      { ar: "ذئب", en: "Wolf", emoji: "🐺" }, { ar: "ذرة", en: "Corn", emoji: "🌽" },
+      { ar: "ذهب", en: "Gold", emoji: "🪙" }, { ar: "ذبابة", en: "Fly", emoji: "🪰" },
+      { ar: "ذراع", en: "Arm", emoji: "💪" }, { ar: "ذقن", en: "Chin", emoji: "🧔" } ] },
+  { letter: "ر", name: { ar: "راء", en: "Raa" }, color: "#ff9f1c",
+    song: { ar: "ر رمان، حباته حمراء حلوة!", en: "R is for Pomegranate, sweet and red!" },
+    words: [
+      { ar: "رمان", en: "Pomegranate", emoji: "🍒" }, { ar: "ريشة", en: "Feather", emoji: "🪶" },
+      { ar: "رمل", en: "Sand", emoji: "🏖️" }, { ar: "رجل", en: "Man", emoji: "👨" },
+      { ar: "ريح", en: "Wind", emoji: "🌬️" }, { ar: "راديو", en: "Radio", emoji: "📻" } ] },
+  { letter: "ز", name: { ar: "زاي", en: "Zaay" }, color: "#ffd60a",
+    song: { ar: "ز زرافة، رقبتها طويلة!", en: "Z is for Giraffe, with a very long neck!" },
+    words: [
+      { ar: "زرافة", en: "Giraffe", emoji: "🦒" }, { ar: "زهرة", en: "Flower", emoji: "🌸" },
+      { ar: "زيتون", en: "Olives", emoji: "🫒" }, { ar: "زجاجة", en: "Bottle", emoji: "🍼" },
+      { ar: "زر", en: "Button", emoji: "🔘" }, { ar: "زبدة", en: "Butter", emoji: "🧈" } ] },
+  { letter: "س", name: { ar: "سين", en: "Seen" }, color: "#52b788",
+    song: { ar: "س سمكة، تسبح في البحر!", en: "S is for Fish, swimming in the sea!" },
+    words: [
+      { ar: "سمكة", en: "Fish", emoji: "🐟" }, { ar: "سيارة", en: "Car", emoji: "🚗" },
+      { ar: "سماء", en: "Sky", emoji: "🌤️" }, { ar: "سلحفاة", en: "Turtle", emoji: "🐢" },
+      { ar: "ساعة", en: "Clock", emoji: "🕐" }, { ar: "سرير", en: "Bed", emoji: "🛏️" } ] },
+  { letter: "ش", name: { ar: "شين", en: "Sheen" }, color: "#4cc9f0",
+    song: { ar: "ش شمس، تشرق كل صباح!", en: "Sh is for Sun, shining every morning!" },
+    words: [
+      { ar: "شمس", en: "Sun", emoji: "☀️" }, { ar: "شجرة", en: "Tree", emoji: "🌳" },
+      { ar: "شمعة", en: "Candle", emoji: "🕯️" }, { ar: "شاحنة", en: "Truck", emoji: "🚚" },
+      { ar: "شوكة", en: "Fork", emoji: "🍴" }, { ar: "شاي", en: "Tea", emoji: "🍵" } ] },
+  { letter: "ص", name: { ar: "صاد", en: "Saad" }, color: "#7b2fbe",
+    song: { ar: "ص صقر، يطير عالياً!", en: "S is for Falcon, flying high!" },
+    words: [
+      { ar: "صقر", en: "Falcon", emoji: "🦅" }, { ar: "صباح", en: "Morning", emoji: "🌅" },
+      { ar: "صندوق", en: "Box", emoji: "📦" }, { ar: "صورة", en: "Picture", emoji: "🖼️" },
+      { ar: "صابون", en: "Soap", emoji: "🧼" }, { ar: "صديق", en: "Friend", emoji: "🧒" } ] },
+  { letter: "ض", name: { ar: "ضاد", en: "Daad" }, color: "#ff5d8f",
+    song: { ar: "ض ضفدع، يقفز في البركة!", en: "D is for Frog, jumping in the pond!" },
+    words: [
+      { ar: "ضفدع", en: "Frog", emoji: "🐸" }, { ar: "ضوء", en: "Light", emoji: "💡" },
+      { ar: "ضرس", en: "Tooth", emoji: "🦷" }, { ar: "ضباب", en: "Fog", emoji: "🌫️" },
+      { ar: "ضحك", en: "Laughter", emoji: "😄" }, { ar: "ضمادة", en: "Bandage", emoji: "🩹" } ] },
+  { letter: "ط", name: { ar: "طاء", en: "Tah" }, color: "#06d6a0",
+    song: { ar: "ط طائر، يغرد في السماء!", en: "T is for Bird, singing in the sky!" },
+    words: [
+      { ar: "طائر", en: "Bird", emoji: "🐦" }, { ar: "طائرة", en: "Plane", emoji: "✈️" },
+      { ar: "طاولة", en: "Table", emoji: "🍽️" }, { ar: "طماطم", en: "Tomato", emoji: "🍅" },
+      { ar: "طفل", en: "Child", emoji: "🧒" }, { ar: "طريق", en: "Road", emoji: "🛣️" } ] },
+  { letter: "ظ", name: { ar: "ظاء", en: "Dhah" }, color: "#ef476f",
+    song: { ar: "ظ ظرف، فيه رسالة جميلة!", en: "Dh is for Envelope, with a lovely letter inside!" },
+    words: [
+      { ar: "ظرف", en: "Envelope", emoji: "✉️" }, { ar: "ظفر", en: "Nail", emoji: "💅" },
+      { ar: "ظهر", en: "Noon", emoji: "🌞" }, { ar: "ظلام", en: "Darkness", emoji: "🌑" },
+      { ar: "ظبي", en: "Gazelle", emoji: "🦌" }, { ar: "ظل", en: "Shadow", emoji: "👤" } ] },
+  { letter: "ع", name: { ar: "عين", en: "Ayn" }, color: "#ff9f1c",
+    song: { ar: "ع عصفور، يغني فوق الشجرة!", en: "Ayn is for Sparrow, singing in the tree!" },
+    words: [
+      { ar: "عصفور", en: "Sparrow", emoji: "🐤" }, { ar: "عنب", en: "Grapes", emoji: "🍇" },
+      { ar: "عين", en: "Eye", emoji: "👁️" }, { ar: "عسل", en: "Honey", emoji: "🍯" },
+      { ar: "علم", en: "Flag", emoji: "🚩" }, { ar: "عربة", en: "Cart", emoji: "🛒" } ] },
+  { letter: "غ", name: { ar: "غين", en: "Ghayn" }, color: "#ffd60a",
+    song: { ar: "غ غزال، يجري في الغابة!", en: "Gh is for Gazelle, running in the forest!" },
+    words: [
+      { ar: "غزال", en: "Gazelle", emoji: "🦌" }, { ar: "غيمة", en: "Cloud", emoji: "☁️" },
+      { ar: "غابة", en: "Forest", emoji: "🌲" }, { ar: "غروب", en: "Sunset", emoji: "🌇" },
+      { ar: "غناء", en: "Song", emoji: "🎤" }, { ar: "غراب", en: "Crow", emoji: "🐦‍⬛" } ] },
+  { letter: "ف", name: { ar: "فاء", en: "Faa" }, color: "#52b788",
+    song: { ar: "ف فيل، خرطومه طويل!", en: "F is for Elephant, with a long trunk!" },
+    words: [
+      { ar: "فيل", en: "Elephant", emoji: "🐘" }, { ar: "فراشة", en: "Butterfly", emoji: "🦋" },
+      { ar: "فول", en: "Beans", emoji: "🫘" }, { ar: "فستان", en: "Dress", emoji: "👗" },
+      { ar: "فم", en: "Mouth", emoji: "👄" }, { ar: "فرس", en: "Mare", emoji: "🐎" } ] },
+  { letter: "ق", name: { ar: "قاف", en: "Qaaf" }, color: "#4cc9f0",
+    song: { ar: "ق قمر، يضيء في الليل!", en: "Q is for Moon, glowing at night!" },
+    words: [
+      { ar: "قمر", en: "Moon", emoji: "🌙" }, { ar: "قطة", en: "Cat", emoji: "🐱" },
+      { ar: "قرد", en: "Monkey", emoji: "🐒" }, { ar: "قلم", en: "Pencil", emoji: "✏️" },
+      { ar: "قلب", en: "Heart", emoji: "❤️" }, { ar: "قارب", en: "Boat", emoji: "⛵" } ] },
+  { letter: "ك", name: { ar: "كاف", en: "Kaaf" }, color: "#7b2fbe",
+    song: { ar: "ك كتاب، فيه قصص جميلة!", en: "K is for Book, full of lovely stories!" },
+    words: [
+      { ar: "كتاب", en: "Book", emoji: "📖" }, { ar: "كلب", en: "Dog", emoji: "🐶" },
+      { ar: "كرة", en: "Ball", emoji: "⚽" }, { ar: "كوب", en: "Cup", emoji: "🥛" },
+      { ar: "كرسي", en: "Chair", emoji: "🪑" }, { ar: "كعكة", en: "Cake", emoji: "🍰" } ] },
+  { letter: "ل", name: { ar: "لام", en: "Laam" }, color: "#ff5d8f",
+    song: { ar: "ل ليمون، أصفر وحامض!", en: "L is for Lemon, yellow and sour!" },
+    words: [
+      { ar: "ليمون", en: "Lemon", emoji: "🍋" }, { ar: "لعبة", en: "Toy", emoji: "🧸" },
+      { ar: "لحم", en: "Meat", emoji: "🍖" }, { ar: "ليل", en: "Night", emoji: "🌃" },
+      { ar: "لسان", en: "Tongue", emoji: "👅" }, { ar: "لون", en: "Color", emoji: "🎨" } ] },
+  { letter: "م", name: { ar: "ميم", en: "Meem" }, color: "#06d6a0",
+    song: { ar: "م موز، أصفر ولذيذ!", en: "M is for Banana, yellow and yummy!" },
+    words: [
+      { ar: "موز", en: "Banana", emoji: "🍌" }, { ar: "مدرسة", en: "School", emoji: "🏫" },
+      { ar: "ماء", en: "Water", emoji: "💧" }, { ar: "مطر", en: "Rain", emoji: "🌧️" },
+      { ar: "مفتاح", en: "Key", emoji: "🔑" }, { ar: "موسيقى", en: "Music", emoji: "🎵" } ] },
+  { letter: "ن", name: { ar: "نون", en: "Noon" }, color: "#ef476f",
+    song: { ar: "ن نحلة، تصنع العسل!", en: "N is for Bee, making honey!" },
+    words: [
+      { ar: "نحلة", en: "Bee", emoji: "🐝" }, { ar: "نجمة", en: "Star", emoji: "⭐" },
+      { ar: "نار", en: "Fire", emoji: "🔥" }, { ar: "نهر", en: "River", emoji: "🌊" },
+      { ar: "نبات", en: "Plant", emoji: "🌱" }, { ar: "نوم", en: "Sleep", emoji: "😴" } ] },
+  { letter: "هـ", name: { ar: "هاء", en: "Hah" }, color: "#ff9f1c",
+    song: { ar: "هـ هلال، يظهر في السماء!", en: "H is for Crescent, shining in the sky!" },
+    words: [
+      { ar: "هلال", en: "Crescent", emoji: "🌜" }, { ar: "هدية", en: "Gift", emoji: "🎁" },
+      { ar: "هاتف", en: "Phone", emoji: "📞" }, { ar: "هواء", en: "Air", emoji: "🌬️" },
+      { ar: "هدهد", en: "Hoopoe", emoji: "🐦" }, { ar: "هرم", en: "Pyramid", emoji: "🏜️" } ] },
+  { letter: "و", name: { ar: "واو", en: "Waaw" }, color: "#ffd60a",
+    song: { ar: "و وردة، حمراء وجميلة!", en: "W is for Rose, red and lovely!" },
+    words: [
+      { ar: "وردة", en: "Rose", emoji: "🌹" }, { ar: "وجه", en: "Face", emoji: "😊" },
+      { ar: "وادي", en: "Valley", emoji: "🏞️" }, { ar: "ورقة", en: "Paper", emoji: "📄" },
+      { ar: "ولد", en: "Boy", emoji: "👦" }, { ar: "وسادة", en: "Pillow", emoji: "🛏️" } ] },
+  { letter: "ي", name: { ar: "ياء", en: "Yaa" }, color: "#52b788",
+    song: { ar: "ي يد، نكتب بها ونلعب!", en: "Y is for Hand, we write and play with it!" },
+    words: [
+      { ar: "يد", en: "Hand", emoji: "✋" }, { ar: "يوم", en: "Day", emoji: "☀️" },
+      { ar: "يقطين", en: "Pumpkin", emoji: "🎃" }, { ar: "ياسمين", en: "Jasmine", emoji: "🌸" },
+      { ar: "يمين", en: "Right", emoji: "➡️" }, { ar: "يوسفي", en: "Mandarin", emoji: "🍊" } ] }
+  ];
+
+  /* ---- Letter forms, harakaat, madd, tanween ----
+     Forms are computed, not hardcoded. Letters that do NOT connect to
+     the following letter (أ د ذ ر ز و) have initial == isolated and
+     medial == final. The tatweel "ـ" (U+0640) marks the joining side:
+     initial = letter + ـ, medial = ـ + letter + ـ, final = ـ + letter.
+     For أ the connected forms use a bare alif (ـا), as taught to kids.
+     هـ is stored with its tatweel (as in MATCH_AR) and keeps the
+     special forms هـ / هـ / ـهـ / ـه. */
+  var NON_CONNECTORS = ["أ", "ا", "د", "ذ", "ر", "ز", "و"];
+  function letterForms(entry) {
+    var L = entry.letter;
+    if (L === "هـ") return { isolated: "هـ", initial: "هـ", medial: "ـهـ", final: "ـه" };
+    if (NON_CONNECTORS.indexOf(L) >= 0) {
+      var tail = (L === "أ") ? "ا" : L;
+      return { isolated: L, initial: L, medial: "ـ" + tail, final: "ـ" + tail };
+    }
+    return { isolated: L, initial: L + "ـ", medial: "ـ" + L + "ـ", final: "ـ" + L };
+  }
+  function letterBase(entry) { return entry.letter.replace(/ـ/g, ""); }
+  function letterHarakaat(entry) {
+    var b = letterBase(entry);
+    return [b + "َ", b + "ِ", b + "ُ", b + "ْ"];
+  }
+  function letterMadd(entry) {
+    var b = letterBase(entry);
+    return [b + "َا", b + "ُو", b + "ِي"];
+  }
+  function letterTanween(entry) {
+    var b = letterBase(entry);
+    return [b + "ًا", b + "ٍ", b + "ٌ"];
+  }
+  var PASTELS = ["#ffe4ec", "#fff3bf", "#dbeafe", "#ede9fe", "#d1fae5"];
+  function pastelFor(i) { return PASTELS[i % PASTELS.length]; }
+
+  /* ---- Letter of the Week: ISO week number -> letter index ---- */
+  function isoWeek(d) {
+    var date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var dayNum = (date.getUTCDay() + 6) % 7; /* Monday = 0 */
+    date.setUTCDate(date.getUTCDate() - dayNum + 3);
+    var firstThursday = new Date(Date.UTC(date.getUTCFullYear(), 0, 4));
+    var firstDayNum = (firstThursday.getUTCDay() + 6) % 7;
+    firstThursday.setUTCDate(firstThursday.getUTCDate() - firstDayNum + 3);
+    return 1 + Math.round((date - firstThursday) / 604800000);
+  }
+  function letterOfWeek() {
+    var w = isoWeek(new Date());
+    var idx = (w - 1) % LETTERS_AR.length;
+    return { entry: LETTERS_AR[idx], index: idx, week: w };
+  }
+  function currentLetterEntry() {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var i = parseInt(q.get("i"), 10);
+      if (!isNaN(i) && LETTERS_AR[i]) return { entry: LETTERS_AR[i], index: i };
+      var l = q.get("l");
+      if (l) {
+        for (var j = 0; j < LETTERS_AR.length; j++) {
+          if (LETTERS_AR[j].letter === l) return { entry: LETTERS_AR[j], index: j };
+        }
+      }
+    } catch (e) { /* bad query: fall through to the first letter */ }
+    return { entry: LETTERS_AR[0], index: 0 };
+  }
 
   /* ---- Fun Quiz ---- */
   var QUIZ = {
@@ -719,6 +1075,17 @@
     var stars = mScoreN >= 9 ? 3 : mScoreN >= 6 ? 2 : mScoreN >= 3 ? 1 : 0;
     if (mStars) mStars.textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
     if (mFinal) mFinal.textContent = fmt(tr("match.finish"), { s: mScoreN, t: mRounds.length });
+    /* Score-based end note: celebrate high scores instead of showing the
+       generic "ask a grown-up" line. The data-i18n key is swapped too, so
+       a language toggle on the end screen re-translates the right message. */
+    var mNote = document.getElementById("match-note");
+    if (mNote) {
+      var noteKey = mScoreN >= mRounds.length ? "match.endNotePerfect"
+        : mScoreN >= 6 ? "match.endNoteGreat"
+        : mScoreN >= 3 ? "match.endNoteGood" : "match.endNote";
+      mNote.setAttribute("data-i18n", noteKey);
+      mNote.textContent = tr(noteKey);
+    }
     if (mBar) mBar.style.width = "100%";
     if (mScoreN === mRounds.length) speak(tr("quiz.finishPerfect"));
     else if (mScoreN >= 6) speak(tr("quiz.finishGood"));
@@ -731,6 +1098,379 @@
     if (item) speak(item.phrase);
   });
 
-  /* ---- Initial render in the stored (or default English) language ---- */
+  /* ---- Letter of the Week card (home page) ---- */
+  var wkLetter = document.getElementById("week-letter");
+  var wkName = document.getElementById("week-name");
+  var wkSong = document.getElementById("week-song");
+  function renderWeekCard() {
+    if (!wkLetter) return;
+    var w = letterOfWeek();
+    wkLetter.textContent = w.entry.letter;
+    if (wkName) wkName.textContent = w.entry.name[lang];
+    if (wkSong) wkSong.textContent = w.entry.song[lang];
+  }
+
+  /* ---- Letter page (letter.html, dynamic from ?l= / ?i=) ---- */
+  var ltBig = document.getElementById("letter-big");
+  var ltTitle = document.getElementById("letter-title");
+  var ltWord = document.getElementById("letter-word");
+  var ltHear = document.getElementById("letter-hear");
+  var ltBadge = document.getElementById("letter-week-badge");
+  var ltForms = document.getElementById("forms-grid");
+  var ltHarak = document.getElementById("harakat-row");
+  var ltMadd = document.getElementById("madd-row");
+  var ltTanween = document.getElementById("tanween-row");
+  var ltWords = document.getElementById("words-grid");
+  var ltWs = document.getElementById("letter-worksheet");
+  var ltPrev = document.getElementById("prev-letter");
+  var ltNext = document.getElementById("next-letter");
+  function renderHarakRow(box, label, items) {
+    if (!box) return;
+    box.innerHTML = "";
+    var lab = document.createElement("span");
+    lab.className = "harak-label";
+    lab.textContent = label;
+    box.appendChild(lab);
+    items.forEach(function (s) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "harak-chip";
+      b.textContent = s;
+      b.setAttribute("data-speak", s);
+      box.appendChild(b);
+    });
+  }
+  function renderLetterPage() {
+    if (!ltBig) return;
+    var cur = currentLetterEntry();
+    var e = cur.entry, idx = cur.index;
+    document.title = e.letter + " " + e.name[lang] + " — WintWorks Kids";
+    ltBig.textContent = e.letter;
+    ltBig.style.background = pastelFor(idx);
+    ltBig.style.color = e.color;
+    if (ltTitle) ltTitle.textContent = e.letter + " — " + e.name[lang];
+    if (ltWord) ltWord.textContent = e.letter + " " + e.words[0].ar + " " + e.words[0].emoji;
+    if (ltHear) ltHear.setAttribute("data-speak", e.letter + " " + e.words[0].ar);
+    if (ltBadge) ltBadge.hidden = (letterOfWeek().index !== idx);
+    if (ltForms) {
+      var f = letterForms(e);
+      var labels = ["form.isolated", "form.initial", "form.medial", "form.final"];
+      var vals = [f.isolated, f.initial, f.medial, f.final];
+      ltForms.innerHTML = "";
+      vals.forEach(function (v, i) {
+        var c = document.createElement("article");
+        c.className = "card form-card";
+        var big = document.createElement("div");
+        big.className = "form-letter";
+        big.style.color = e.color;
+        big.textContent = v;
+        var lab = document.createElement("p");
+        lab.className = "form-label";
+        lab.textContent = tr(labels[i]);
+        c.appendChild(big);
+        c.appendChild(lab);
+        ltForms.appendChild(c);
+      });
+    }
+    renderHarakRow(ltHarak, tr("letter.harakRow"), letterHarakaat(e));
+    renderHarakRow(ltMadd, tr("letter.maddRow"), letterMadd(e));
+    renderHarakRow(ltTanween, tr("letter.tanweenRow"), letterTanween(e));
+    if (ltWords) {
+      ltWords.innerHTML = "";
+      e.words.forEach(function (w) {
+        var c = document.createElement("article");
+        c.className = "card word-card";
+        c.setAttribute("data-say", w.ar);
+        var em = document.createElement("div");
+        em.className = "word-emoji";
+        em.textContent = w.emoji;
+        var h = document.createElement("h3");
+        h.className = "big-word";
+        h.textContent = w.ar;
+        var p = document.createElement("p");
+        p.className = "example";
+        p.textContent = w.en;
+        c.appendChild(em);
+        c.appendChild(h);
+        c.appendChild(p);
+        ltWords.appendChild(c);
+      });
+    }
+    if (ltWs) ltWs.href = "worksheet.html?l=" + encodeURIComponent(e.letter);
+    if (ltPrev) {
+      var p = (idx + LETTERS_AR.length - 1) % LETTERS_AR.length;
+      ltPrev.href = "letter.html?i=" + p;
+      ltPrev.textContent = "← " + LETTERS_AR[p].letter + " " + LETTERS_AR[p].name[lang];
+    }
+    if (ltNext) {
+      var n = (idx + 1) % LETTERS_AR.length;
+      ltNext.href = "letter.html?i=" + n;
+      ltNext.textContent = LETTERS_AR[n].letter + " " + LETTERS_AR[n].name[lang] + " →";
+    }
+    initTrace(e);
+    /* Anchor links from the 5-day plan (#forms / #harakat / #words /
+       #trace) land after the dynamic content is rendered. */
+    try {
+      var h = window.location.hash;
+      if (h === "#forms" || h === "#harakat" || h === "#words" || h === "#trace") {
+        var t = document.querySelector(h);
+        if (t) t.scrollIntoView();
+      }
+    } catch (err) { /* bad hash: ignore */ }
+  }
+
+  /* ---- Finger tracing (letter.html canvas) ----
+     The letter is drawn as a big dashed guide; the child draws over it
+     with mouse or finger. Coverage is measured against sample points
+     of the filled letter shape; at 60% the stars + praise appear. */
+  var traceCanvas = document.getElementById("trace-canvas");
+  var traceBar = document.getElementById("trace-bar");
+  var tracePct = document.getElementById("trace-pct");
+  var traceMsg = document.getElementById("trace-msg");
+  var traceClearBtn = document.getElementById("trace-clear");
+  var traceHearBtn = document.getElementById("trace-hear");
+  var traceState = null;
+  function initTrace(entry) {
+    if (!traceCanvas || !traceCanvas.getContext) return;
+    var size = 340;
+    var dpr = window.devicePixelRatio || 1;
+    traceCanvas.width = size * dpr;
+    traceCanvas.height = size * dpr;
+    var ctx = traceCanvas.getContext("2d");
+    if (!ctx) return; /* canvas unsupported: tracing stays off, page still works */
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    /* Sample points where the filled letter actually is. */
+    var off = document.createElement("canvas");
+    off.width = size;
+    off.height = size;
+    var octx = off.getContext("2d");
+    if (!octx) return;
+    octx.font = "900 240px 'Segoe UI', Tahoma, sans-serif";
+    octx.textAlign = "center";
+    octx.textBaseline = "middle";
+    octx.fillText(entry.letter, size / 2, size / 2 + 10);
+    var img = octx.getImageData(0, 0, size, size).data;
+    var pts = [];
+    for (var y = 0; y < size; y += 6) {
+      for (var x = 0; x < size; x += 6) {
+        if (img[(y * size + x) * 4 + 3] > 0) pts.push({ x: x, y: y, hit: false });
+      }
+    }
+    var step = Math.max(1, Math.floor(pts.length / 220));
+    var samples = [];
+    for (var i = 0; i < pts.length; i += step) samples.push(pts[i]);
+    traceState = { ctx: ctx, size: size, samples: samples, covered: 0,
+                   done: false, drawing: false, last: null, entry: entry };
+    drawTraceGuide();
+    updateTraceProgress();
+  }
+  function drawTraceGuide() {
+    if (!traceState) return;
+    var ctx = traceState.ctx, size = traceState.size;
+    ctx.clearRect(0, 0, size, size);
+    ctx.save();
+    ctx.font = "900 240px 'Segoe UI', Tahoma, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.setLineDash([10, 8]);
+    ctx.strokeStyle = "#0f766e";
+    ctx.lineWidth = 3;
+    ctx.strokeText(traceState.entry.letter, size / 2, size / 2 + 10);
+    ctx.restore();
+    /* Orange start dot: Arabic letters start at the top right. */
+    ctx.beginPath();
+    ctx.arc(size * 0.78, size * 0.22, 10, 0, Math.PI * 2);
+    ctx.fillStyle = "#ff9f1c";
+    ctx.fill();
+  }
+  function tracePos(ev) {
+    var r = traceCanvas.getBoundingClientRect();
+    var k = traceState.size / r.width;
+    return { x: (ev.clientX - r.left) * k, y: (ev.clientY - r.top) * k };
+  }
+  function traceStrokeTo(p) {
+    var st = traceState;
+    if (!st) return;
+    var ctx = st.ctx;
+    ctx.beginPath();
+    ctx.strokeStyle = "#ff5d8f";
+    ctx.lineWidth = 26;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    if (st.last) ctx.moveTo(st.last.x, st.last.y);
+    else ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    for (var i = 0; i < st.samples.length; i++) {
+      var s = st.samples[i];
+      if (s.hit) continue;
+      var dx = s.x - p.x, dy = s.y - p.y;
+      if (dx * dx + dy * dy <= 20 * 20) { s.hit = true; st.covered++; }
+    }
+    st.last = p;
+    updateTraceProgress();
+  }
+  function updateTraceProgress() {
+    if (!traceState) return;
+    var total = traceState.samples.length || 1;
+    var pct = Math.min(100, Math.round(traceState.covered / total * 100));
+    if (traceBar) traceBar.style.width = pct + "%";
+    if (tracePct) tracePct.textContent = pct + "%";
+    if (pct >= 60 && !traceState.done) {
+      traceState.done = true;
+      if (traceMsg) traceMsg.hidden = false;
+      speak("أحسنت!");
+    }
+  }
+  if (traceCanvas) {
+    traceCanvas.addEventListener("pointerdown", function (ev) {
+      if (!traceState) return;
+      ev.preventDefault();
+      try { traceCanvas.setPointerCapture(ev.pointerId); } catch (e) {}
+      traceState.drawing = true;
+      traceState.last = null;
+      traceStrokeTo(tracePos(ev));
+    });
+    traceCanvas.addEventListener("pointermove", function (ev) {
+      if (!traceState || !traceState.drawing) return;
+      ev.preventDefault();
+      traceStrokeTo(tracePos(ev));
+    });
+    var traceEnd = function () {
+      if (traceState) { traceState.drawing = false; traceState.last = null; }
+    };
+    traceCanvas.addEventListener("pointerup", traceEnd);
+    traceCanvas.addEventListener("pointercancel", traceEnd);
+  }
+  if (traceClearBtn) traceClearBtn.addEventListener("click", function () {
+    if (!traceState) return;
+    traceState.samples.forEach(function (s) { s.hit = false; });
+    traceState.covered = 0;
+    traceState.done = false;
+    if (traceMsg) traceMsg.hidden = true;
+    drawTraceGuide();
+    updateTraceProgress();
+  });
+  if (traceHearBtn) traceHearBtn.addEventListener("click", function () {
+    if (!traceState) return;
+    var e = traceState.entry;
+    speak(e.letter + " " + e.words[0].ar);
+  });
+
+  /* ---- Printable worksheet (worksheet.html, dynamic from ?l= / ?i=) ---- */
+  var wsSheet = document.getElementById("ws-sheet");
+  var wsPrint = document.getElementById("ws-print");
+  function dottedLetterSVG(letter, fontSize) {
+    return '<svg viewBox="0 0 200 200" role="img" aria-label="' + letter + '">' +
+      '<text x="100" y="148" text-anchor="middle" font-size="' + fontSize +
+      '" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="7 7"' +
+      ' font-family="Segoe UI, Tahoma, sans-serif">' + letter + '</text>' +
+      '<circle cx="152" cy="42" r="9" fill="#ff9f1c"/></svg>';
+  }
+  function dottedRowSVG(letter) {
+    var row = letter + " " + letter + " " + letter + " " + letter + " " + letter;
+    return '<svg viewBox="0 0 400 90" role="img" aria-label="' + letter + '">' +
+      '<text x="200" y="66" text-anchor="middle" font-size="58"' +
+      ' fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="6 6"' +
+      ' font-family="Segoe UI, Tahoma, sans-serif">' + row + '</text></svg>';
+  }
+  function renderWorksheetPage() {
+    if (!wsSheet) return;
+    var cur = currentLetterEntry();
+    var e = cur.entry, idx = cur.index;
+    document.title = tr("ws.sheetTitle") + ": " + e.letter + " " + e.name[lang] + " — WintWorks Kids";
+    var big = document.getElementById("ws-letter-big");
+    if (big) { big.textContent = e.letter; big.style.color = e.color; }
+    var t = document.getElementById("ws-title");
+    if (t) t.textContent = tr("ws.sheetTitle") + ": " + e.letter + " " + e.name[lang];
+    var tb = document.getElementById("ws-trace-big");
+    if (tb) tb.innerHTML = dottedLetterSVG(e.letter, 150);
+    var rows = document.getElementById("ws-rows");
+    if (rows) {
+      rows.innerHTML = "";
+      for (var r = 0; r < 3; r++) {
+        var d = document.createElement("div");
+        d.className = "ws-row";
+        d.innerHTML = dottedRowSVG(e.letter);
+        rows.appendChild(d);
+      }
+    }
+    var find = document.getElementById("ws-find");
+    if (find) {
+      find.innerHTML = "";
+      var pool = LETTERS_AR.filter(function (x) { return x.letter !== e.letter; });
+      var distract = shuffled(pool).slice(0, 8).map(function (x) { return x.letter; });
+      var cells = shuffled([e.letter, e.letter, e.letter, e.letter].concat(distract));
+      cells.forEach(function (L) {
+        var c = document.createElement("div");
+        c.textContent = L;
+        find.appendChild(c);
+      });
+    }
+    var ww = document.getElementById("ws-word");
+    if (ww) {
+      ww.innerHTML = "";
+      var em = document.createElement("div");
+      em.className = "ws-emoji";
+      em.textContent = e.words[0].emoji;
+      var w = document.createElement("div");
+      w.className = "ws-w";
+      w.textContent = e.letter + " " + e.words[0].ar;
+      var en = document.createElement("p");
+      en.className = "example";
+      en.textContent = e.words[0].en;
+      ww.appendChild(em);
+      ww.appendChild(w);
+      ww.appendChild(en);
+    }
+    var back = document.getElementById("ws-back");
+    if (back) back.href = "letter.html?l=" + encodeURIComponent(e.letter);
+  }
+  if (wsPrint) wsPrint.addEventListener("click", function () { window.print(); });
+
+  /* ---- Letter of the Week page (this-week.html) ---- */
+  var twLetter = document.getElementById("tw-letter");
+  function renderThisWeekPage() {
+    if (!twLetter) return;
+    var w = letterOfWeek();
+    var e = w.entry;
+    twLetter.textContent = e.letter;
+    var nm = document.getElementById("tw-name");
+    if (nm) nm.textContent = e.name[lang];
+    var sg = document.getElementById("tw-song");
+    if (sg) sg.textContent = e.song[lang];
+    var hear = document.getElementById("tw-hear");
+    if (hear) hear.setAttribute("data-speak", e.letter + " " + e.words[0].ar);
+    var plan = document.getElementById("tw-plan");
+    if (plan) {
+      plan.innerHTML = "";
+      var base = "letter.html?l=" + encodeURIComponent(e.letter);
+      var days = [
+        { t: "week.day1t", d: "week.day1d", href: base },
+        { t: "week.day2t", d: "week.day2d", href: base + "#forms" },
+        { t: "week.day3t", d: "week.day3d", href: base + "#harakat" },
+        { t: "week.day4t", d: "week.day4d", href: base + "#words" },
+        { t: "week.day5t", d: "week.day5d", href: "matching.html" }
+      ];
+      days.forEach(function (day, i) {
+        var c = document.createElement("div");
+        c.className = "info-card";
+        var h = document.createElement("h2");
+        h.textContent = fmt(tr("week.day"), { n: i + 1 }) + " — " + tr(day.t);
+        var p = document.createElement("p");
+        p.textContent = tr(day.d);
+        var a = document.createElement("a");
+        a.className = "btn";
+        a.href = day.href;
+        a.textContent = tr("week.go");
+        c.appendChild(h);
+        c.appendChild(p);
+        c.appendChild(a);
+        plan.appendChild(c);
+      });
+    }
+  }
+
+  /* ---- Initial render in the stored (or default Arabic) language ---- */
   applyLang(lang);
 })();
